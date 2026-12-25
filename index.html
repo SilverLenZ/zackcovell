@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zack Covell | Technical CSM &amp; AI Workflow Architect</title>
+  <meta name="description" content="Zack Covell is a Technical CSM and AI Workflow Architect bridging 9+ years of customer success and operations with self-hosted multi-agent AI systems.">
+  <meta name="author" content="Zack Covell">
+  <meta name="theme-color" content="#0B1120">
+  <link rel="canonical" href="https://silverlenz.github.io/zackcovell/">
+
+  <!-- Open Graph / LinkedIn / Slack -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://silverlenz.github.io/zackcovell/">
+  <meta property="og:title" content="Zack Covell | Technical CSM &amp; AI Workflow Architect">
+  <meta property="og:description" content="Bridging agentic AI infrastructure and customer success. Explore architecture highlights, career experience, and systems thinking.">
+  <meta property="og:image" content="https://silverlenz.github.io/zackcovell/architecture.jpeg">
+  <meta property="og:image:alt" content="Self-hosted multi-agent AI fleet architecture diagram by Zack Covell">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zack Covell | Technical CSM &amp; AI Workflow Architect">
+  <meta name="twitter:description" content="Bridging agentic AI infrastructure and customer success. Explore architecture highlights, career experience, and systems thinking.">
+  <meta name="twitter:image" content="https://silverlenz.github.io/zackcovell/architecture.jpeg">
+
+  <style>
+    :root {
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-elevated: #161F33;
+      --border: #1F2937;
+      --border-strong: #334155;
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --cyan: #38BDF8;
+      --mint: #34D399;
+      --gradient: linear-gradient(135deg, #38BDF8 0%, #34D399 100%);
+      --max-w: 1080px;
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle CSS-only geometric grid and radial glow */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 100%);
+    }
+
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(640px circle at 18% 8%, rgba(56, 189, 248, 0.14), transparent 60%),
+        radial-gradient(560px circle at 84% 12%, rgba(52, 211, 153, 0.10), transparent 60%),
+        radial-gradient(520px circle at 50% 92%, rgba(56, 189, 248, 0.06), transparent 65%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--cyan);
+      color: #0B1120;
+      font-weight: 700;
+      padding: 0.6rem 1rem;
+      z-index: 100;
+      border-radius: 0 0 8px 0;
+    }
+
+    .skip-link:focus {
+      left: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Header / Nav */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(31, 41, 55, 0.85);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background:
+        linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(52, 211, 153, 0.18));
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      background: rgba(17, 24, 39, 0.85);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    /* Typography helpers */
+    .gradient-text {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 0.85rem;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--mint);
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.7);
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 3.75rem;
+    }
+
+    .hero-card {
+      position: relative;
+      padding: 3rem 2.5rem;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.92) 0%, rgba(11, 17, 32, 0.92) 100%);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: var(--gradient);
+      opacity: 0.9;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 5vw, 3.6rem);
+      font-weight: 800;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero-role {
+      font-size: clamp(1.15rem, 2.3vw, 1.5rem);
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-summary {
+      max-width: 65ch;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.2rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: #06101E;
+    }
+
+    .btn-secondary {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+    }
+
+    .hero-meta {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem 2.5rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Sections */
+    section {
+      padding: 3rem 0;
+    }
+
+    .section-head {
+      margin-bottom: 1.75rem;
+      max-width: 68ch;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p + p {
+      margin-top: 0.75rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #CBD5E1;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      padding: 0.26rem 0.62rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Architecture Figure */
+    .arch-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .arch-figure {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .arch-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #0F172A;
+    }
+
+    .arch-figure figcaption {
+      padding: 0.9rem 1.15rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .arch-specs {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .spec-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.1rem 1.2rem;
+    }
+
+    .spec-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--mint);
+      margin-bottom: 0.3rem;
+    }
+
+    .spec-item p {
+      font-size: 0.94rem;
+    }
+
+    /* Career Timeline */
+    .career-stack {
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    .career-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .career-period {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--cyan);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .career-org {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .career-body h3 {
+      font-size: 1.16rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .career-list {
+      margin: 0.65rem 0 0;
+      padding-left: 1.15rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .career-list li + li {
+      margin-top: 0.4rem;
+    }
+
+    /* Placeholder / Subtle Callout */
+    /* Credentials */
+    .cred-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .cred-year {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--mint);
+    }
+
+    .cred-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .cred-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* CTA / Footer */
+    .cta-panel {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.96), rgba(11, 17, 32, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+
+    .cta-panel h2 {
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-panel p {
+      max-width: 58ch;
+      margin: 0 auto 1.65rem;
+      font-size: 1rem;
+    }
+
+    .cta-panel .cta-row {
+      justify-content: center;
+    }
+
+    .site-footer {
+      padding: 2rem 0 3rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .arch-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+
+      .hero {
+        padding: 2.75rem 0 2.25rem;
+      }
+
+      .hero-card {
+        padding: 2rem 1.35rem;
+      }
+
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .career-card {
+        grid-template-columns: 1fr;
+        gap: 0.55rem;
+      }
+
+      .cta-panel {
+        padding: 2rem 1.25rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .btn {
+        transition: none;
+      }
+    }
+    .inline-link { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
+    .creative-intro { max-width: 68ch; margin-bottom: 1.5rem; }
+    section[id] { scroll-margin-top: 68px; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Zack Covell home">
+        <span class="brand-mark" aria-hidden="true">ZC</span>
+        <span>Zack Covell</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#architecture">AI Fleet</a>
+        <a href="#experience">Experience</a>
+        <a href="#thinking">Systems Thinking</a>
+        <a href="#credentials">Credentials</a>
+        <a class="nav-cta" href="mailto:zack@zackcovell.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section id="top" class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Open to Work &amp; Architecture Walkthroughs</span>
+          </div>
+          <h1><span class="gradient-text">Zack Covell</span></h1>
+          <p class="hero-role">Technical CSM &amp; AI Workflow Architect</p>
+          <p class="hero-summary">
+            I bridge 9+ years of customer success, technical advisory, and operations with practical, self-hosted agentic AI systems. I focus on turning complex workflows into reliable, low-overhead tools that teams can actually adopt and trust.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://www.linkedin.com/in/covellz" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn btn-secondary" href="https://github.com/SilverLenZ" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn btn-secondary" href="mailto:zack@zackcovell.com">zack@zackcovell.com</a>
+          </div>
+          <div class="hero-meta">
+            <div><strong>Focus:</strong> AI Ops, Workflow Architecture, Technical CSM</div>
+            <div><strong>Experience:</strong> 9+ Years in Support, Advisory &amp; Operations</div>
+            <div><strong>Location:</strong> Remote (US) / Central Coast CA Hybrid</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Self-Hosted Multi-Agent AI Fleet -->
+    <section id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Independent Engineering</div>
+          <h2>Self-Hosted Multi-Agent AI Fleet</h2>
+          <p>
+            A 24/7 multi-agent setup split across a cloud VPS, a home mini-PC, and a desktop workstation. Built for low recurring overhead, clean session memory, and practical task orchestration rather than heavy frameworks.
+          </p>
+        </div>
+
+        <div class="arch-layout">
+          <div class="arch-specs">
+            <div class="spec-item">
+              <div class="spec-label">Core Stack</div>
+              <p>Combines Hermes Agent, OpenCode, Google Antigravity, and OpenMausBot, connected over a custom A2A task bridge and MCP servers.</p>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">Model Routing</div>
+              <p>Routes requests through a self-hosted OmniRoute gateway backed by Ollama Cloud alongside free OpenRouter fallbacks to keep recurring costs lean.</p>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">Persistent Memory</div>
+              <p>Memory lives in a Syncthing-synced Obsidian vault organized with PARA. Each agent writes concise daily notes so new sessions start with lean context instead of reloading long chat histories.</p>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">Verification &amp; Guardrails</div>
+              <p>Designed around bounded tasks, strict secret handling, backup-first workflows, and human review gates before live changes or external actions.</p>
+            </div>
+          </div>
+
+          <figure class="arch-figure">
+            <img src="./architecture.jpeg" alt="Public-safe overview diagram of Zack Covell's three-node self-hosted multi-agent AI fleet" width="1600" height="900" loading="lazy">
+            <figcaption>
+              Three-node topology overview (cloud VPS, home mini-PC, desktop) with OmniRoute model routing, A2A/MCP coordination, and PARA vault memory.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Career Highlights -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Career Highlights</div>
+          <h2>Operations, Customer Success &amp; Technical Advisory</h2>
+          <p>
+            A track record built across regulated financial services, high-volume SaaS, and hands-on operational leadership.
+          </p>
+        </div>
+
+        <div class="career-stack">
+          <article class="career-card">
+            <div>
+              <div class="career-period">Dec 2021 - Present</div>
+              <div class="career-org">Charles Schwab</div>
+            </div>
+            <div class="career-body">
+              <h3>Client Service &amp; Technical Support Operations</h3>
+              <p>
+                Supporting clients and workflows inside a regulated financial services environment where accuracy, clear communication, and calm problem-solving matter every day.
+              </p>
+            </div>
+          </article>
+
+          <article class="career-card">
+            <div>
+              <div class="career-period">4 yrs 2 mos</div>
+              <div class="career-org">Stamps.com</div>
+            </div>
+            <div class="career-body">
+              <h3>SaaS Customer Success &amp; Account Advisory</h3>
+              <p>
+                Four-plus years guiding high-volume shipping and e-commerce customers through onboarding, platform troubleshooting, workflow optimization, and long-term retention.
+              </p>
+            </div>
+          </article>
+
+          <article class="career-card">
+            <div>
+              <div class="career-period">Earlier Foundation</div>
+              <div class="career-org">Construction &amp; Records</div>
+            </div>
+            <div class="career-body">
+              <h3>Construction Leadership &amp; Large-Scale Document Coordination</h3>
+              <ul class="career-list">
+                <li><strong>PLANT NYC, Joshua Tree (2015):</strong> Lead construction supervisor for the building and renovation of two homes, managing up to 14 employees and subcontractors. The Spikehorn desert property later appeared in a <a class="inline-link" href="https://www.vogue.com/article/billy-farrell-bfa-bethanie-brady-wedding" target="_blank" rel="noopener noreferrer"><em>Vogue</em> feature</a>.</li>
+                <li><strong>MullinTBG, a Prudential Financial company:</strong> Led the cataloging and off-site storage of 800,000 confidential documents in the records center.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Systems Thinking / How I Think -->
+    <section id="thinking">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">How I Think</div>
+          <h2>Systems Thinking Across Disciplines</h2>
+          <p>
+            Good workflows borrow patterns from everywhere. I look for structure, feedback loops, and pressure points across technical and human domains.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Hard &amp; Social Sciences</h3>
+            <p>Connecting empirical reasoning with human behavior so systems work in real organizations, not just on paper.</p>
+          </article>
+          <article class="card">
+            <h3>Math, Geometry &amp; Harmonics</h3>
+            <p>Using proportion, symmetry, and music harmonics as mental models for clean architectures and balanced interfaces.</p>
+          </article>
+          <article class="card">
+            <h3>Prototyping &amp; Shipping</h3>
+            <p>Moving quickly from rough idea to working prototype, tightening guardrails through real use, and keeping only what pulls its weight.</p>
+          </article>
+        </div>
+
+        <div class="tag-row" aria-label="Core themes">
+          <span class="tag">Workflow Architecture</span>
+          <span class="tag">Customer Adoption</span>
+          <span class="tag">Multi-Agent Orchestration</span>
+          <span class="tag">Operational Rigor</span>
+          <span class="tag">Human-in-the-Loop AI</span>
+          <span class="tag">Iterative Shipping</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Creative & Geometric Systems -->
+    <section id="creative">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Range &amp; Exploration</div>
+          <h2>Creative &amp; Geometric Systems</h2>
+        </div>
+
+        <p class="creative-intro">Alongside technical work, I explore sacred geometry, daily art and harmonic pattern studies. Treating creative practice as a systems exercise sharpens visual clarity, patience and constraint-driven design.</p>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Daily Art</h3>
+            <p>A rotating archive of 302 digital works on sacred geometry, music, myth and color, made between 2011 and 2015.</p>
+            <p><a class="inline-link" href="https://silverlenz.github.io/daily-art/" target="_blank" rel="noopener noreferrer">Open the gallery</a></p>
+          </article>
+          <article class="card">
+            <h3>The Pattern Observatory</h3>
+            <p>A second way into the same archive: every piece in one room, in order or shuffled.</p>
+            <p><a class="inline-link" href="https://silverlenz.github.io/zack-art/" target="_blank" rel="noopener noreferrer">Visit the observatory</a></p>
+          </article>
+          <article class="card">
+            <h3>Hear That Math</h3>
+            <p>Short sound-first videos on intervals, harmonics and tuning: hear two sounds, then see the math and geometry behind them.</p>
+            <p><a class="inline-link" href="https://www.instagram.com/hearthatmath" target="_blank" rel="noopener noreferrer">Listen on Instagram</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Credentials -->
+    <section id="credentials">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Credentials</div>
+          <h2>Licensing &amp; Education</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="cred-card">
+            <span class="cred-year">2025</span>
+            <span class="cred-title">FINRA SIE</span>
+            <span class="cred-note">Securities Industry Essentials</span>
+          </div>
+          <div class="cred-card">
+            <span class="cred-year">Sep 2008 to Dec 2009</span>
+            <span class="cred-title">M.S., Marine Resource Management</span>
+            <span class="cred-note">Oregon State University</span>
+          </div>
+          <div class="cred-card">
+            <span class="cred-year">Bachelor's Degree</span>
+            <span class="cred-title">B.S., Cultural Resource Management &amp; Policy Analysis</span>
+            <span class="cred-note">University of Phoenix</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Published Research -->
+    <section id="research">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Writing &amp; Research</div>
+          <h2>Published Research</h2>
+        </div>
+        <article class="card">
+          <h3>Ocean Space, Ocean Place: The Human Dimensions of Wave Energy in Oregon</h3>
+          <p>Co-author. <em>Oceanography</em> 23(2), 2010.</p>
+          <p><a class="inline-link" href="https://tos.org/oceanography/article/ocean-space-ocean-place-the-human-dimensions-of-wave-energy-in-oregon" target="_blank" rel="noopener noreferrer">Read the article</a></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Open to Work CTA -->
+    <section id="contact">
+      <div class="container">
+        <div class="cta-panel">
+          <div class="eyebrow">Let's Talk</div>
+          <h2>Open to Work &amp; Architecture Walkthroughs</h2>
+          <p>
+            Available for Technical CSM, AI Workflow Architect, AI Operations, and Senior Customer Success roles. Happy to walk through the multi-agent architecture live or share how I approach workflow design.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="mailto:zack@zackcovell.com">Email Zack</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/covellz" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
+            <a class="btn btn-secondary" href="https://github.com/SilverLenZ" target="_blank" rel="noopener noreferrer">View GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 Zack Covell</div>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/covellz" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/SilverLenZ" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:zack@zackcovell.com">Email</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
