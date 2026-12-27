@@ -23,6 +23,7 @@
         <a href="./multi-model-routing.html">Model Routing</a>
         <a href="./mcp-security-guardrails.html" aria-current="page">Security &amp; HITL</a>
         <a href="./memory-and-evals.html">Memory &amp; Evals</a>
+        <a href="../demos/eval-dashboard.html">Eval Demo</a>
         <a class="nav-cta" href="mailto:zack@zackcovell.com">Contact</a>
       </nav>
     </div>
@@ -54,6 +55,54 @@
       </section>
 
       <section class="article-section">
+        
+      <figure class="diagram-frame">
+        <svg viewBox="0 0 860 285" role="img" aria-label="Defense-in-depth security and human-in-the-loop approval boundary diagram">
+          <defs>
+            <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 1 L10 5 L0 9 z" fill="#8EA0BC"/>
+            </marker>
+          </defs>
+          <!-- Untrusted Input -->
+          <rect x="18" y="96" width="142" height="88" rx="12" fill="#191628" stroke="#FF8FC0" stroke-width="1.5"/>
+          <text x="89" y="130" text-anchor="middle" fill="#FF8FC0" font-family="JBMono, monospace" font-size="10.5">UNTRUSTED</text>
+          <text x="89" y="153" text-anchor="middle" fill="#F6F9FF" font-family="Bricolage, sans-serif" font-size="14.5" font-weight="700">Web &amp; Inputs</text>
+
+          <!-- Screening -->
+          <rect x="192" y="96" width="156" height="88" rx="12" fill="#142136" stroke="#48C6FA" stroke-width="1.5"/>
+          <text x="270" y="128" text-anchor="middle" fill="#48C6FA" font-family="JBMono, monospace" font-size="10.5">SCREENING</text>
+          <text x="270" y="150" text-anchor="middle" fill="#F6F9FF" font-family="Bricolage, sans-serif" font-size="14.5" font-weight="700">Injection Rules</text>
+          <text x="270" y="169" text-anchor="middle" fill="#A9B8D0" font-family="Instrument, sans-serif" font-size="12">Deterministic filter</text>
+
+          <!-- Auth & Isolation -->
+          <rect x="380" y="76" width="190" height="128" rx="14" fill="#142638" stroke="#3DDCA4" stroke-width="1.8"/>
+          <text x="475" y="108" text-anchor="middle" fill="#3DDCA4" font-family="JBMono, monospace" font-size="10.5">ISOLATED BOUNDARY</text>
+          <text x="475" y="133" text-anchor="middle" fill="#F6F9FF" font-family="Bricolage, sans-serif" font-size="15.5" font-weight="700">OAuth 2.1 (PKCE)</text>
+          <text x="475" y="155" text-anchor="middle" fill="#CBD5E1" font-family="Instrument, sans-serif" font-size="12.5">+ Tailscale Mesh</text>
+          <text x="475" y="175" text-anchor="middle" fill="#CBD5E1" font-family="Instrument, sans-serif" font-size="12.5">+ Scoped Workspaces</text>
+
+          <line x1="160" y1="140" x2="186" y2="140" stroke="#8EA0BC" stroke-width="2" marker-end="url(#arr2)"/>
+          <line x1="348" y1="140" x2="374" y2="140" stroke="#8EA0BC" stroke-width="2" marker-end="url(#arr2)"/>
+
+          <!-- Branch to Autonomous vs HITL -->
+          <path d="M570 112 C600 112, 600 72, 628 72" fill="none" stroke="#3DDCA4" stroke-width="1.8" marker-end="url(#arr2)"/>
+          <path d="M570 168 C600 168, 600 208, 628 208" fill="none" stroke="#F5C15C" stroke-width="1.8" marker-end="url(#arr2)"/>
+
+          <!-- Autonomous -->
+          <rect x="636" y="28" width="206" height="88" rx="12" fill="#132234" stroke="#3DDCA4" stroke-width="1.5"/>
+          <text x="652" y="54" fill="#3DDCA4" font-family="JBMono, monospace" font-size="10.5">AUTONOMOUS (24/7)</text>
+          <text x="652" y="77" fill="#F6F9FF" font-family="Instrument, sans-serif" font-size="13.5" font-weight="600">Read, Stage &amp; SHA-256</text>
+          <text x="652" y="98" fill="#A9B8D0" font-family="Instrument, sans-serif" font-size="12">Reversible internal work</text>
+
+          <!-- Human Approval Gate -->
+          <rect x="636" y="164" width="206" height="88" rx="12" fill="#1F1D24" stroke="#F5C15C" stroke-width="1.7"/>
+          <text x="652" y="190" fill="#F5C15C" font-family="JBMono, monospace" font-size="10.5">HUMAN APPROVAL GATE</text>
+          <text x="652" y="213" fill="#F6F9FF" font-family="Instrument, sans-serif" font-size="13.5" font-weight="600">Live &amp; External Actions</text>
+          <text x="652" y="234" fill="#A9B8D0" font-family="Instrument, sans-serif" font-size="12">Explicit confirm required</text>
+        </svg>
+        <figcaption class="diagram-cap">Prompt rules are backed by infrastructure boundaries: network mesh, OAuth 2.1, workspace allowlists, and HITL gates.</figcaption>
+      </figure>
+
         <h2>Five Guardrail Layers</h2>
         <div class="step-grid">
           <div class="step-card">

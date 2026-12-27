@@ -108,3 +108,30 @@ td strong { color: var(--text); }
   .nav-links a:not(.nav-cta) { display: none; }
   .step-grid, .walkthrough-nav { grid-template-columns: 1fr; }
 }
+
+
+/* Inline Architecture Diagrams */
+.diagram-frame {
+  margin: 1.5rem 0 2rem;
+  padding: 1.15rem 1.15rem 0.9rem;
+  border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+  background: #0B1222;
+  box-shadow: 0 24px 56px -32px rgba(0, 0, 0, 0.85);
+}
+.diagram-frame svg { display: block; width: 100%; height: auto; }
+.diagram-cap { margin-top: 0.75rem; font-family: var(--mono); font-size: 0.74rem; color: var(--text-muted); letter-spacing: 0.04em; text-align: center; }
+.demo-cta {
+  display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 0.5rem;
+  padding: 0.65rem 1.25rem; border-radius: 999px; background: var(--gradient);
+  color: #04101C; font-weight: 700; font-size: 0.93rem;
+}
+.demo-cta:hover { filter: brightness(1.06); }
+
+/* Phones: diagrams keep a readable size and swipe sideways */
+@media (max-width: 720px) {
+  .diagram-frame { overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  .diagram-frame svg { width: 820px; max-width: none; }
+  .diagram-cap { position: sticky; left: 0; }
+  .diagram-cap::before { content: "Swipe to see the full diagram \2192"; display: block; margin-bottom: 0.4rem; color: var(--accent); }
+}

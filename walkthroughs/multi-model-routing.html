@@ -23,6 +23,7 @@
         <a href="./multi-model-routing.html" aria-current="page">Model Routing</a>
         <a href="./mcp-security-guardrails.html">Security &amp; HITL</a>
         <a href="./memory-and-evals.html">Memory &amp; Evals</a>
+        <a href="../demos/eval-dashboard.html">Eval Demo</a>
         <a class="nav-cta" href="mailto:zack@zackcovell.com">Contact</a>
       </nav>
     </div>
@@ -54,6 +55,52 @@
       </section>
 
       <section class="article-section">
+        
+      <figure class="diagram-frame">
+        <svg viewBox="0 0 860 280" role="img" aria-label="OmniRoute multi-model priority and cost-capped failover architecture">
+          <defs>
+            <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 1 L10 5 L0 9 z" fill="#8EA0BC"/>
+            </marker>
+          </defs>
+          <!-- Agent Node -->
+          <rect x="20" y="96" width="185" height="88" rx="14" fill="#152136" stroke="#48C6FA" stroke-width="1.6"/>
+          <text x="112" y="132" text-anchor="middle" fill="#F6F9FF" font-family="Bricolage, sans-serif" font-size="16" font-weight="700">Agent Request</text>
+          <text x="112" y="156" text-anchor="middle" fill="#A9B8D0" font-family="Instrument, sans-serif" font-size="12.5">Logical combo alias</text>
+
+          <!-- OmniRoute Gateway -->
+          <rect x="255" y="76" width="205" height="128" rx="16" fill="#17253D" stroke="#3DDCA4" stroke-width="1.8"/>
+          <text x="357" y="114" text-anchor="middle" fill="#3DDCA4" font-family="JBMono, monospace" font-size="11" letter-spacing="1.2">GATEWAY</text>
+          <text x="357" y="140" text-anchor="middle" fill="#F6F9FF" font-family="Bricolage, sans-serif" font-size="17" font-weight="700">OmniRoute</text>
+          <text x="357" y="164" text-anchor="middle" fill="#CBD5E1" font-family="Instrument, sans-serif" font-size="12.5">Priority ladder &amp;</text>
+          <text x="357" y="182" text-anchor="middle" fill="#CBD5E1" font-family="Instrument, sans-serif" font-size="12.5">health-checked failover</text>
+
+          <!-- Connector Agent -> OmniRoute -->
+          <line x1="205" y1="140" x2="249" y2="140" stroke="#8EA0BC" stroke-width="2" marker-end="url(#arr1)"/>
+
+          <!-- Branch Lines -->
+          <path d="M460 110 C495 110, 495 52, 534 52" fill="none" stroke="#48C6FA" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <line x1="460" y1="140" x2="534" y2="140" stroke="#B79CFF" stroke-width="1.8" marker-end="url(#arr1)"/>
+          <path d="M460 170 C495 170, 495 228, 534 228" fill="none" stroke="#F5C15C" stroke-width="1.8" marker-end="url(#arr1)"/>
+
+          <!-- Tier 1 -->
+          <rect x="542" y="18" width="298" height="68" rx="12" fill="#131E33" stroke="#48C6FA" stroke-width="1.5"/>
+          <text x="560" y="44" fill="#48C6FA" font-family="JBMono, monospace" font-size="11">TIER 1 · INTERACTIVE</text>
+          <text x="560" y="68" fill="#F6F9FF" font-family="Instrument, sans-serif" font-size="13.5" font-weight="600">Claude &amp; Gemini (Heavy Reasoning)</text>
+
+          <!-- Tier 2 -->
+          <rect x="542" y="106" width="298" height="68" rx="12" fill="#131E33" stroke="#B79CFF" stroke-width="1.5"/>
+          <text x="560" y="132" fill="#B79CFF" font-family="JBMono, monospace" font-size="11">TIER 2 · DAILY FLEET</text>
+          <text x="560" y="156" fill="#F6F9FF" font-family="Instrument, sans-serif" font-size="13.5" font-weight="600">DeepSeek via Ollama Cloud (Flat Rate)</text>
+
+          <!-- Tier 3 -->
+          <rect x="542" y="194" width="298" height="68" rx="12" fill="#131E33" stroke="#F5C15C" stroke-width="1.5"/>
+          <text x="560" y="220" fill="#F5C15C" font-family="JBMono, monospace" font-size="11">TIER 3 · BACKGROUND LOOPS</text>
+          <text x="560" y="244" fill="#F6F9FF" font-family="Instrument, sans-serif" font-size="13.5" font-weight="600">Free Fallbacks -&gt; Fail Closed ($0 Overrun)</text>
+        </svg>
+        <figcaption class="diagram-cap">Logical combo aliases keep agent workflows decoupled from vendor changes and cap background spend at zero.</figcaption>
+      </figure>
+
         <h2>Routing Tiers by Workload</h2>
         <p>
           Rather than sending every heartbeat, web check, and complex reasoning pass to the same model, workloads are grouped by cost tolerance, context length, and failure sensitivity.

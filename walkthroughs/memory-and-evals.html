@@ -23,6 +23,7 @@
         <a href="./multi-model-routing.html">Model Routing</a>
         <a href="./mcp-security-guardrails.html">Security &amp; HITL</a>
         <a href="./memory-and-evals.html" aria-current="page">Memory &amp; Evals</a>
+        <a href="../demos/eval-dashboard.html">Eval Demo</a>
         <a class="nav-cta" href="mailto:zack@zackcovell.com">Contact</a>
       </nav>
     </div>
@@ -63,6 +64,45 @@
       </section>
 
       <section class="article-section">
+        
+      <figure class="diagram-frame">
+        <svg viewBox="0 0 860 270" role="img" aria-label="Syncthing PARA memory and automated rubric evaluation pipeline diagram">
+          <defs>
+            <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 1 L10 5 L0 9 z" fill="#8EA0BC"/>
+            </marker>
+          </defs>
+          <!-- Stage 1 -->
+          <rect x="18" y="84" width="180" height="102" rx="14" fill="#161D33" stroke="#B79CFF" stroke-width="1.6"/>
+          <text x="108" y="114" text-anchor="middle" fill="#B79CFF" font-family="JBMono, monospace" font-size="10.5">SHARED MEMORY</text>
+          <text x="108" y="139" text-anchor="middle" fill="#F6F9FF" font-family="Bricolage, sans-serif" font-size="15.5" font-weight="700">Obsidian PARA</text>
+          <text x="108" y="162" text-anchor="middle" fill="#A9B8D0" font-family="Instrument, sans-serif" font-size="12">Syncthing · Daily notes</text>
+
+          <!-- Stage 2 -->
+          <rect x="232" y="84" width="180" height="102" rx="14" fill="#142136" stroke="#48C6FA" stroke-width="1.6"/>
+          <text x="322" y="114" text-anchor="middle" fill="#48C6FA" font-family="JBMono, monospace" font-size="10.5">VERIFICATION</text>
+          <text x="322" y="139" text-anchor="middle" fill="#F6F9FF" font-family="Bricolage, sans-serif" font-size="15.5" font-weight="700">Live Source Checks</text>
+          <text x="322" y="162" text-anchor="middle" fill="#A9B8D0" font-family="Instrument, sans-serif" font-size="12">Drop dead / stale URLs</text>
+
+          <!-- Stage 3 -->
+          <rect x="446" y="84" width="180" height="102" rx="14" fill="#142434" stroke="#3DDCA4" stroke-width="1.6"/>
+          <text x="536" y="114" text-anchor="middle" fill="#3DDCA4" font-family="JBMono, monospace" font-size="10.5">ACCEPTANCE</text>
+          <text x="536" y="139" text-anchor="middle" fill="#F6F9FF" font-family="Bricolage, sans-serif" font-size="15.5" font-weight="700">Weighted Rubric</text>
+          <text x="536" y="162" text-anchor="middle" fill="#A9B8D0" font-family="Instrument, sans-serif" font-size="12">Floor &ge; 80 · Hard stops</text>
+
+          <!-- Stage 4 -->
+          <rect x="660" y="84" width="182" height="102" rx="14" fill="#1C1D29" stroke="#F5C15C" stroke-width="1.6"/>
+          <text x="751" y="114" text-anchor="middle" fill="#F5C15C" font-family="JBMono, monospace" font-size="10.5">HUMAN REVIEW</text>
+          <text x="751" y="139" text-anchor="middle" fill="#F6F9FF" font-family="Bricolage, sans-serif" font-size="15.5" font-weight="700">HTML Dashboard</text>
+          <text x="751" y="162" text-anchor="middle" fill="#A9B8D0" font-family="Instrument, sans-serif" font-size="12">Offline · Zero CDN</text>
+
+          <line x1="198" y1="135" x2="226" y2="135" stroke="#8EA0BC" stroke-width="2" marker-end="url(#arr3)"/>
+          <line x1="412" y1="135" x2="440" y2="135" stroke="#8EA0BC" stroke-width="2" marker-end="url(#arr3)"/>
+          <line x1="626" y1="135" x2="654" y2="135" stroke="#8EA0BC" stroke-width="2" marker-end="url(#arr3)"/>
+        </svg>
+        <figcaption class="diagram-cap">Distilled PARA memory feeds live verification, weighted rubric scoring, and fast offline HTML decision views.</figcaption>
+      </figure>
+
         <h2>Automated Evaluation &amp; Acceptance Rubrics</h2>
         <p>
           Good agent workflows should be judged on verifiable outcomes, not fluent prose. For recurring discovery and research pipelines, outputs pass through a structured evaluation workflow before reaching a human decision screen:
@@ -92,6 +132,12 @@
       </section>
 
       <section class="article-section">
+                <div class="callout">
+          <div class="callout-title">Interactive Sample</div>
+          <p>Want to test the output format directly? Open the sanitized, offline-capable sample rubric evaluator built with mock pilot scenarios.</p>
+          <p><a class="demo-cta" href="../demos/eval-dashboard.html">Open Sample Eval Dashboard &rarr;</a></p>
+        </div>
+
         <h2>Turning Field Findings into Product &amp; Playbook Improvements</h2>
         <p>
           Every recurring failure in an agent loop is treated the same way I handled escalations at Charles Schwab and Stamps.com: document the root cause, tighten the acceptance check or playbook, and verify the fix holds on the next run.
