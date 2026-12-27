@@ -640,6 +640,17 @@
     .media-card .card-body { padding: 1.25rem 1.4rem 1.4rem; }
     .media-card .card-body p + p { margin-top: 0.75rem; }
     @media (max-width: 720px) { .art-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; } }
+    .hero-card { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr); column-gap: 1rem; min-height: 660px; isolation: isolate; }
+    .hero-geo { position: absolute; z-index: -1; pointer-events: none; width: 800px; max-width: none; height: auto; right: -250px; top: 0;
+      -webkit-mask-image: linear-gradient(to right, transparent 6%, rgba(0,0,0,0.3) 20%, #000 40%); mask-image: linear-gradient(to right, transparent 6%, rgba(0,0,0,0.3) 20%, #000 40%); }
+    .hero-photo { grid-column: 2; grid-row: 1; align-self: end; justify-self: end; margin: 0 -2.5rem -3rem 0; width: calc(100% + 2.5rem); height: auto; display: block; }
+    .hero-text { grid-column: 1; grid-row: 1; align-self: center; position: relative; z-index: 1; }
+    @media (max-width: 900px) {
+      .hero-card { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+      .hero-geo { width: 150%; right: -38%; top: 6px; -webkit-mask-image: linear-gradient(to bottom, #000 52%, transparent 71%); mask-image: linear-gradient(to bottom, #000 52%, transparent 71%); }
+      .hero-photo { grid-column: 1; width: min(100% + 1.35rem, 420px); margin: 3.5rem -1.35rem 0.5rem 0; }
+      .hero-text { grid-row: 2; }
+    }
   </style>
 </head>
 <body>
@@ -668,6 +679,8 @@
     <section id="top" class="hero">
       <div class="container">
         <div class="hero-card">
+          <img class="hero-geo" src="./hero-fractal.webp" alt="" width="1070" height="1070">
+          <div class="hero-text">
           <div class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
             <span>Architecture Walkthroughs</span>
@@ -686,6 +699,8 @@
             <div><strong>Focus:</strong> AI Ops, Workflow Architecture, Technical CSM</div>
             <div><strong>Experience:</strong> 9+ Years in Support, Advisory &amp; Operations</div>
           </div>
+          </div>
+          <img class="hero-photo" src="./zack-hero.webp" alt="Zack Covell" width="940" height="803">
         </div>
       </div>
     </section>
