@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zack Covell | Technical CSM &amp; AI Workflow Architect</title>
-  <meta name="description" content="Zack Covell is a Technical CSM and AI Workflow Architect bridging 9+ years of customer success and operations with self-hosted multi-agent AI systems.">
+  <title>Zack Covell | AI Workflow Architect &amp; Technical CSM</title>
+  <meta name="description" content="Zack Covell is an AI Workflow Architect and Technical CSM bridging 9+ years of regulated financial services and enterprise SaaS operations with self-hosted multi-agent AI systems.">
   <meta name="author" content="Zack Covell">
   <meta name="theme-color" content="#0B1120">
   <link rel="canonical" href="https://zackcovell.com/">
@@ -12,16 +12,32 @@
   <!-- Open Graph / LinkedIn / Slack -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://zackcovell.com/">
-  <meta property="og:title" content="Zack Covell | Technical CSM &amp; AI Workflow Architect">
-  <meta property="og:description" content="Bridging agentic AI infrastructure and customer success. Explore architecture highlights, career experience, and systems thinking.">
+  <meta property="og:title" content="Zack Covell | AI Workflow Architect &amp; Technical CSM">
+  <meta property="og:description" content="Multi-model AI workflow architecture, security guardrails, and 9+ years leading client adoption in regulated financial services and enterprise SaaS.">
   <meta property="og:image" content="https://zackcovell.com/architecture.jpeg">
   <meta property="og:image:alt" content="Self-hosted multi-agent AI fleet architecture diagram by Zack Covell">
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Zack Covell | Technical CSM &amp; AI Workflow Architect">
-  <meta name="twitter:description" content="Bridging agentic AI infrastructure and customer success. Explore architecture highlights, career experience, and systems thinking.">
+  <meta name="twitter:title" content="Zack Covell | AI Workflow Architect &amp; Technical CSM">
+  <meta name="twitter:description" content="Multi-model AI workflow architecture, security guardrails, and 9+ years leading client adoption in regulated financial services and enterprise SaaS.">
   <meta name="twitter:image" content="https://zackcovell.com/architecture.jpeg">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Zack Covell",
+    "url": "https://zackcovell.com/",
+    "jobTitle": "AI Workflow Architect & Technical CSM",
+    "email": "mailto:zack@zackcovell.com",
+    "sameAs": [
+      "https://www.linkedin.com/in/covellz",
+      "https://github.com/SilverLenZ"
+    ]
+  }
+  </script>
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B1120'/%3E%3Cg fill='none' stroke='%2338BDF8' stroke-width='1.6'%3E%3Ccircle cx='16' cy='11' r='7'/%3E%3Ccircle cx='11.7' cy='18.5' r='7' stroke='%2334D399'/%3E%3Ccircle cx='20.3' cy='18.5' r='7'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preload" href="./fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
@@ -99,27 +115,27 @@
     .hero-role { font-family: var(--display); font-size: clamp(1.3rem, 2.4vw, 1.75rem); font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; color: var(--text); margin-bottom: 1.1rem; }
     .hero-summary { max-width: 56ch; font-size: 1.08rem; line-height: 1.7; color: #BECBE0; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.7rem 1.4rem; border-radius: 999px; font-size: 0.96rem; font-weight: 600; transition: transform 0.25s var(--ease), box-shadow 0.25s, border-color 0.2s, background-color 0.2s; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.7rem 1.35rem; border-radius: 999px; font-size: 0.95rem; font-weight: 600; transition: transform 0.25s var(--ease), box-shadow 0.25s, border-color 0.2s, background-color 0.2s; }
     .btn:hover { transform: translateY(-2px); }
     .btn-primary { background: var(--gradient); color: #04101C; box-shadow: 0 8px 28px -8px rgba(61, 220, 164, 0.6); }
     .btn-primary:hover { box-shadow: 0 14px 36px -8px rgba(72, 198, 250, 0.7); }
     .btn-secondary { background: rgba(23, 34, 56, 0.7); color: var(--text); border: 1px solid var(--border-strong); }
     .btn-secondary:hover { border-color: var(--cyan); }
-    .hero-meta { display: flex; flex-wrap: wrap; gap: 0.2rem 2rem; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-muted); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-muted); }
     .hero-meta strong { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mint); font-weight: 500; margin-right: 0.35rem; }
 
     /* Sections: each chapter gets its own light and a lit seam */
-    section { position: relative; padding: clamp(4rem, 8vw, 7rem) 0; isolation: isolate; }
+    section { position: relative; padding: clamp(4rem, 8vw, 6.5rem) 0; isolation: isolate; }
     section[id] { scroll-margin-top: 68px; }
     section:not(.hero)::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent 4%, color-mix(in srgb, var(--accent) 80%, transparent) 50%, transparent 96%); }
     section:not(.hero)::after { content: ""; position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: min(560px, 100%); pointer-events: none; background: radial-gradient(60% 100% at 50% 0%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 75%); }
     #architecture { --accent: #43DCCB; background: #0A1122; }
     #experience { --accent: var(--cyan); background: var(--bg); }
     #thinking { --accent: var(--violet); background: #0E0F24; }
-    #creative { --accent: var(--gold); background: #070A14; }
     #credentials { --accent: var(--mint); background: #0A1220; padding-bottom: clamp(2.5rem, 5vw, 4rem); }
-    #research { --accent: var(--mint); background: #0A1220; padding: 0 0 clamp(4rem, 8vw, 6.5rem); }
+    #research { --accent: var(--mint); background: #0A1220; padding: 0 0 clamp(4rem, 8vw, 6rem); }
     #research::before, #research::after { display: none; }
+    #creative { --accent: var(--gold); background: #070A14; }
     #contact { --accent: var(--cyan); background: var(--bg); }
 
     .section-head { position: relative; margin-bottom: clamp(2rem, 4vw, 3rem); max-width: 760px; }
@@ -132,8 +148,8 @@
 
     /* Cards */
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
-    .card, .spec-item, .career-card, .cred-card { position: relative; border: 1px solid var(--border); border-radius: var(--radius); background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 9%, #131C31) 0%, #0E1526 58%); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 24px 48px -32px rgba(0, 0, 0, 0.9); transition: border-color 0.3s, box-shadow 0.3s, translate 0.35s var(--ease); }
-    .card:hover, .spec-item:hover, .career-card:hover, .cred-card:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+    .card, .spec-item, .career-card, .cred-card, .walk-card { position: relative; border: 1px solid var(--border); border-radius: var(--radius); background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 9%, #131C31) 0%, #0E1526 58%); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 24px 48px -32px rgba(0, 0, 0, 0.9); transition: border-color 0.3s, box-shadow 0.3s, translate 0.35s var(--ease); }
+    .card:hover, .spec-item:hover, .career-card:hover, .cred-card:hover, .walk-card:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
     .spot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.3s; background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 13%, transparent), transparent 65%); }
     .spot:hover::after { opacity: 1; }
     .card { padding: 1.75rem; }
@@ -144,36 +160,23 @@
     .tag { font-family: var(--mono); font-size: 0.74rem; color: #DCD3FF; background: rgba(183, 156, 255, 0.08); border: 1px solid rgba(183, 156, 255, 0.28); padding: 0.4rem 0.8rem; border-radius: 999px; white-space: nowrap; }
 
     /* Architecture Figure */
-    .arch-layout {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
+    .arch-layout { display: flex; flex-direction: column; gap: 1.25rem; }
     .arch-figure {
       margin: 0;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border: 1px solid rgba(67, 220, 203, 0.32);
+      border-radius: 24px;
       overflow: hidden;
+      box-shadow: 0 0 0 6px rgba(67, 220, 203, 0.05), 0 50px 100px -40px rgba(0, 0, 0, 0.9), 0 0 90px -30px rgba(67, 220, 203, 0.35);
     }
-
     .arch-figure figcaption {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem 1.25rem;
-      padding: 0.9rem 1.15rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem 1.25rem; padding: 0.9rem 1.15rem; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border);
     }
-
     .fleet-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; }
     .fleet-btn {
-      display: inline-flex; align-items: center; min-height: 40px; padding: 0.4rem 0.9rem;
-      border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface-elevated);
+      display: inline-flex; align-items: center; min-height: 40px; padding: 0.4rem 1.1rem;
+      border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface-elevated);
       color: var(--text); font: inherit; font-weight: 600; cursor: pointer;
     }
     .fleet-btn:hover { border-color: var(--cyan); }
@@ -184,7 +187,7 @@
     .fleet-stage { container-type: inline-size; background: #0D1322; }
     .fleet { --gap: 1.1rem; --line: #8EA0BC; padding: 1.25rem 1rem 1.1rem; text-align: center; }
     .fleet p { margin: 0; }
-    .fleet .fleet-title { color: var(--text); font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; line-height: 1.25; text-align: left; }
+    .fleet .fleet-title { font-family: var(--display); color: var(--text); font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; line-height: 1.25; text-align: left; }
     .fleet .fleet-sub { color: #CBD5E1; font-size: 0.88rem; line-height: 1.45; margin: 0.3rem 0 1.1rem; text-align: left; }
     .fleet .fleet-foot { color: var(--text-muted); font-size: 0.78rem; margin-top: 1rem; }
 
@@ -197,7 +200,7 @@
       animation: fleet-ease 9s ease-in-out infinite;
       animation-delay: var(--d, 0s);
     }
-    .node strong { display: block; color: var(--text); font-size: 1.02rem; line-height: 1.3; }
+    .node strong { font-family: var(--display); letter-spacing: -0.01em; display: block; color: var(--text); font-size: 1.02rem; line-height: 1.3; }
     .node span { display: block; color: #CBD5E1; font-size: 0.86rem; line-height: 1.45; margin-top: 0.2rem; }
     .node::before {
       content: ""; position: absolute; inset: -1.5px; border-radius: inherit; padding: 2px; pointer-events: none;
@@ -247,7 +250,6 @@
       .wire-bus { height: clamp(48px, 6cqw, 72px); }
       .wire-bus > i.main { display: none; }
       .wire .bus, .wire .drop, .wire .rise { display: block; }
-      /* column centres match the three-box and two-box grids above and below */
       .wire i.rise { bottom: 50%; }
       .wire i.drop { top: 50%; }
       .wire i.r1 { left: calc((100% - 2 * var(--gap)) / 6); }
@@ -256,7 +258,7 @@
       .wire i.d2 { left: calc(100% - (100% - var(--gap)) / 4); }
       .wire i.bus {
         top: 50%; bottom: auto; height: 2px; margin: -1px 0 0;
-        left: calc((100% - 2 * var(--gap)) / 6); width: calc(100% - (100% - 2 * var(--gap)) / 3); 
+        left: calc((100% - 2 * var(--gap)) / 6); width: calc(100% - (100% - 2 * var(--gap)) / 3);
       }
     }
 
@@ -299,12 +301,6 @@
       .node::before { display: none; }
     }
 
-    
-    .arch-figure { border-radius: 24px; border-color: rgba(67, 220, 203, 0.32); box-shadow: 0 0 0 6px rgba(67, 220, 203, 0.05), 0 50px 100px -40px rgba(0, 0, 0, 0.9), 0 0 90px -30px rgba(67, 220, 203, 0.35); }
-    .fleet .fleet-title { font-family: var(--display); }
-    .node strong { font-family: var(--display); letter-spacing: -0.01em; }
-    .fleet-btn { border-radius: 999px; padding-inline: 1.1rem; }
-
     .arch-specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 0.5rem; }
     .spec-item { padding: 1.35rem 1.3rem 1.45rem; }
     .spec-item::before { content: ""; display: block; width: 34px; height: 3px; border-radius: 3px; background: var(--c, var(--accent)); margin-bottom: 1.1rem; box-shadow: 0 0 14px var(--c, var(--accent)); }
@@ -312,7 +308,18 @@
     .spec-item:nth-child(3) { --c: var(--cyan); }
     .spec-item:nth-child(4) { --c: var(--gold); }
     .spec-label { font-family: var(--display); font-size: 1.08rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; color: var(--text); margin-bottom: 0.5rem; }
-    .spec-item p { font-size: 0.94rem; line-height: 1.6; }
+    .spec-item p { font-size: 0.93rem; line-height: 1.6; }
+
+    /* Walkthrough Cards */
+    .walkthroughs-block { margin-top: 2.25rem; padding-top: 2rem; border-top: 1px solid var(--border); scroll-margin-top: 84px; }
+    .walkthroughs-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1.5rem; margin-bottom: 1.25rem; }
+    .walkthroughs-head h3 { font-size: 1.45rem; font-weight: 700; }
+    .walkthroughs-head span { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+    .walk-card { padding: 1.55rem 1.5rem 1.6rem; display: flex; flex-direction: column; }
+    .walk-meta { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.7rem; }
+    .walk-card h4 { margin: 0 0 0.6rem; font-family: var(--display); font-size: 1.22rem; font-weight: 700; line-height: 1.2; color: var(--text); }
+    .walk-card p { font-size: 0.94rem; line-height: 1.6; }
+    .walk-cta { margin-top: auto; padding-top: 1.1rem; font-size: 0.93rem; }
 
     /* Career: a lit timeline */
     .career-stack { display: grid; gap: 1.25rem; position: relative; padding-left: 2.75rem; }
@@ -321,12 +328,12 @@
     .career-card:nth-child(2) { --accent: var(--mint); }
     .career-card:nth-child(3) { --accent: var(--violet); }
     .career-card::before { content: ""; position: absolute; left: calc(-2.75rem + 2px); top: 2.45rem; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 18%, transparent), 0 0 18px var(--accent); }
-    .career-period { font-family: var(--display); font-size: 1.5rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; color: var(--accent); }
-    .career-org { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-top: 0.6rem; }
-    .career-body h3 { font-size: 1.5rem; margin-bottom: 0.7rem; }
+    .career-period { font-family: var(--display); font-size: 1.45rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; color: var(--accent); }
+    .career-org { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-top: 0.55rem; }
+    .career-body h3 { font-size: 1.45rem; margin-bottom: 0.65rem; }
     .career-body p { max-width: 64ch; }
-    .career-list { margin: 0.75rem 0 0; padding-left: 1.15rem; color: var(--text-muted); }
-    .career-list li + li { margin-top: 0.65rem; }
+    .career-list { margin: 0.65rem 0 0; padding-left: 1.15rem; color: var(--text-muted); }
+    .career-list li + li { margin-top: 0.55rem; }
     .career-list strong { color: var(--text); font-weight: 600; }
     .career-list li::marker { color: var(--accent); }
 
@@ -344,25 +351,24 @@
     .media-card .cover { display: block; overflow: hidden; border-bottom: 1px solid var(--border); }
     .media-card .cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: scale 0.7s var(--ease); }
     .media-card:hover .cover img { scale: 1.05; }
-    .media-card .card-body { padding: 1.5rem 1.6rem 1.7rem; }
-    .media-card .card-body p + p { margin-top: 0.9rem; }
+    .media-card .card-body { padding: 1.5rem 1.6rem 1.7rem; display: flex; flex-direction: column; flex: 1; }
+    .media-card .card-cta { margin-top: auto; padding-top: 1rem; }
 
     /* Credentials and research */
     .cred-card { padding: 1.9rem 1.75rem; display: flex; flex-direction: column; gap: 0.4rem; border-top: 3px solid var(--accent); }
-    .cred-year { font-family: var(--mono); font-size: 0.76rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mint); margin-bottom: 1.4rem; }
-    .cred-title { font-family: var(--display); font-size: 1.45rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+    .cred-year { font-family: var(--mono); font-size: 0.76rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mint); margin-bottom: 1.1rem; }
+    .cred-title { font-family: var(--display); font-size: 1.38rem; font-weight: 700; line-height: 1.22; letter-spacing: -0.02em; text-wrap: balance; }
     .cred-note { font-size: 0.93rem; color: var(--text-muted); }
-    #research .container::before { content: ""; display: block; height: 1px; background: var(--border); margin-bottom: 3.5rem; }
-    #research .section-head { margin-bottom: 1.75rem; }
-    #research .section-head::before { font-size: clamp(3.5rem, 7vw, 5.5rem); top: -0.1em; }
-    #research .section-head h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); }
-    #research .card { padding: clamp(1.75rem, 4vw, 2.75rem); border-left: 3px solid var(--accent); }
-    #research h3 { font-size: clamp(1.35rem, 2.6vw, 1.9rem); max-width: 32ch; line-height: 1.2; }
+    #research .container::before { content: ""; display: block; height: 1px; background: var(--border); margin-bottom: 3rem; }
+    #research .section-head { margin-bottom: 1.5rem; }
+    #research .section-head h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); }
+    #research .card { padding: clamp(1.75rem, 4vw, 2.5rem); border-left: 3px solid var(--accent); }
+    #research h3 { font-size: clamp(1.35rem, 2.6vw, 1.85rem); max-width: 34ch; line-height: 1.2; }
 
     /* Closing panel and footer */
-    .cta-panel { position: relative; overflow: hidden; isolation: isolate; text-align: center; padding: clamp(3.5rem, 8vw, 6rem) 1.5rem; border-radius: 32px; border: 1px solid transparent; background: linear-gradient(#0C1426, #0C1426) padding-box, linear-gradient(130deg, rgba(72, 198, 250, 0.8), rgba(183, 156, 255, 0.35) 45%, rgba(61, 220, 164, 0.8)) border-box; box-shadow: 0 40px 100px -50px rgba(72, 198, 250, 0.45); }
+    .cta-panel { position: relative; overflow: hidden; isolation: isolate; text-align: center; padding: clamp(3.5rem, 8vw, 5.5rem) 1.5rem; border-radius: 32px; border: 1px solid transparent; background: linear-gradient(#0C1426, #0C1426) padding-box, linear-gradient(130deg, rgba(72, 198, 250, 0.8), rgba(183, 156, 255, 0.35) 45%, rgba(61, 220, 164, 0.8)) border-box; box-shadow: 0 40px 100px -50px rgba(72, 198, 250, 0.45); }
     .cta-panel::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 760px; height: 760px; translate: -50% -50%; background: url("./rings.svg") center / contain no-repeat; opacity: 0.17; -webkit-mask-image: radial-gradient(closest-side, transparent 22%, #000 70%); mask-image: radial-gradient(closest-side, transparent 22%, #000 70%); }
-    .cta-panel h2 { font-size: clamp(2.3rem, 5.6vw, 4.2rem); font-weight: 800; line-height: 1.02; max-width: 14ch; margin: 0 auto 1.1rem; }
+    .cta-panel h2 { font-size: clamp(2.3rem, 5.6vw, 4.1rem); font-weight: 800; line-height: 1.02; max-width: 14ch; margin: 0 auto 1.1rem; }
     .cta-panel p { max-width: 50ch; margin: 0 auto 2rem; font-size: 1.1rem; }
     .cta-panel .cta-row { justify-content: center; }
     .site-footer { padding: 2rem 0 2.75rem; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-muted); }
@@ -370,11 +376,11 @@
     .footer-links { display: flex; flex-wrap: wrap; gap: 1.4rem; }
     .footer-links a:hover { color: var(--text); }
 
-    /* Entrance motion (classes are added by script, never when reduced motion is on) */
-    .reveal { opacity: 0; transform: translateY(26px); }
-    .reveal.in { opacity: 1; transform: none; transition: opacity 0.7s var(--ease) calc(var(--i, 0) * 80ms), transform 0.8s var(--ease) calc(var(--i, 0) * 80ms), border-color 0.3s, translate 0.35s var(--ease); }
+    /* Faster, snappier entrance motion */
+    .reveal { opacity: 0; transform: translateY(18px); }
+    .reveal.in { opacity: 1; transform: none; transition: opacity 0.45s var(--ease) calc(var(--i, 0) * 45ms), transform 0.5s var(--ease) calc(var(--i, 0) * 45ms), border-color 0.3s, translate 0.35s var(--ease); }
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      .grid-3 > .card:hover, .cred-card:hover, .spec-item:hover { translate: 0 -5px; }
+      .grid-3 > .card:hover, .cred-card:hover, .spec-item:hover, .walk-card:hover { translate: 0 -5px; }
     }
 
     /* Responsive */
@@ -394,9 +400,8 @@
       .career-card::before { left: -1.6rem; width: 12px; height: 12px; border-width: 2px; top: 1.85rem; }
       .career-period { font-size: 1.3rem; }
       .career-body h3 { font-size: 1.28rem; }
-      .art-strip { gap: 0.55rem; }
+      .art-strip { gap: 0.55rem; padding-bottom: 1rem; }
       .art-strip a:nth-child(even) { top: 1rem; }
-      .art-strip { padding-bottom: 1rem; }
       .spec-item::before { margin-bottom: 0.8rem; }
       .glyph { margin-bottom: 1rem; }
       .cred-year { margin-bottom: 0.6rem; }
@@ -411,52 +416,37 @@
     }
     @media print { .reveal { opacity: 1; transform: none; } }
 
-    /* Hero photo and geometry: same files and same alignment as the live site */
-    .hero-card { isolation: isolate; padding-top: 2.5rem; padding-bottom: 2.25rem; }
-    .hero-summary { margin-bottom: 1.5rem; }
-    .hero-meta { margin-top: 1.5rem; padding-top: 1.1rem; row-gap: 0.25rem; }
-    .hero-text { position: relative; z-index: 1; max-width: 606px; }
-    .hero-art { position: absolute; z-index: 0; right: 1rem; bottom: 0; height: 76%; aspect-ratio: 940 / 803; pointer-events: none; }
+    /* Hero photo and geometry */
+    .hero-card { isolation: isolate; padding: clamp(2.5rem, 4vw, 3.25rem) 0 2.25rem; }
+    .hero-text { position: relative; z-index: 1; max-width: 635px; }
+    .hero-summary { margin-bottom: 1.8rem; }
+    .hero-meta { margin-top: 1.6rem; padding-top: 1rem; row-gap: 0.25rem; }
+    .hero-art { position: absolute; z-index: 0; right: -1.5rem; bottom: 0; height: 86%; aspect-ratio: 940 / 803; pointer-events: none; }
     .hero-ring { position: absolute; left: 68%; top: 41%; width: 138%; max-width: none; height: auto; transform: translate(-50%, -50%);
-      -webkit-mask-image: linear-gradient(to right, transparent 4%, #000 34%); mask-image: linear-gradient(to right, transparent 4%, #000 34%); }
-    .hero-photo { position: relative; display: block; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 24%); mask-image: linear-gradient(to right, transparent 0, #000 24%); }
-    @media (min-width: 901px) and (max-width: 1099px) {
-      .hero-card { padding-top: 2rem; padding-bottom: 2rem; }
-      .hero-text { max-width: calc(100% - 300px); }
-      .hero-art { height: auto; width: 370px; right: 0; }
-    }
-    @media (max-width: 900px) {
-      .hero-card { display: flex; flex-direction: column; padding-top: 0; }
-      .hero-art { position: relative; order: -1; right: auto; height: 230px; align-self: flex-end; margin: 0.75rem -0.5rem 1rem 0; }
-      .hero-ring { width: 145%; -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 84%); mask-image: linear-gradient(to bottom, #000 62%, transparent 84%); }
-      .hero-text { max-width: none; }
-    }
-  
-    .hero-card { padding: clamp(2.5rem, 4vw, 3.25rem) 0 2.25rem; }
-    .hero-text { max-width: 620px; }
-    .hero-summary { margin-bottom: 1.9rem; }
-    .hero-meta { margin-top: 1.6rem; padding-top: 1rem; }
-    .hero-art { right: -1.5rem; height: 86%; }
-    .hero-ring { -webkit-mask-image: linear-gradient(to right, transparent 4%, #000 34%), linear-gradient(to bottom, transparent 6%, #000 28%, #000 72%, transparent 96%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 4%, #000 34%), linear-gradient(to bottom, transparent 6%, #000 28%, #000 72%, transparent 96%); mask-composite: intersect; }
-    .hero-photo { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%); mask-image: linear-gradient(to right, transparent 0, #000 16%); }
+      -webkit-mask-image: linear-gradient(to right, transparent 4%, #000 34%), linear-gradient(to bottom, transparent 6%, #000 28%, #000 72%, transparent 96%);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to right, transparent 4%, #000 34%), linear-gradient(to bottom, transparent 6%, #000 28%, #000 72%, transparent 96%);
+      mask-composite: intersect; }
+    .hero-photo { position: relative; display: block; width: 100%; height: 100%;
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%);
+      mask-image: linear-gradient(to right, transparent 0, #000 16%); }
     @media (min-width: 901px) and (max-width: 1099px) {
       .hero-card { padding-top: 3.5rem; padding-bottom: 2.5rem; }
       .hero-text { max-width: calc(100% - 320px); }
       .hero-art { height: auto; width: 390px; right: -1rem; }
     }
     @media (max-width: 900px) {
-      .hero-card { padding: 0 0 2rem; }
+      .hero-card { display: flex; flex-direction: column; padding: 0 0 2rem; }
       .hero-summary { font-size: 1rem; line-height: 1.65; margin-bottom: 1.5rem; }
-      .hero-art { height: 230px; right: auto; margin: 0.75rem -0.5rem 1rem 0; }
+      .hero-art { position: relative; order: -1; right: auto; height: 230px; align-self: flex-end; margin: 0.75rem -0.5rem 1rem 0; }
       .hero-ring { width: 145%; -webkit-mask-image: linear-gradient(to bottom, transparent 6%, #000 24%, #000 62%, transparent 84%); mask-image: linear-gradient(to bottom, transparent 6%, #000 24%, #000 62%, transparent 84%); }
       .hero-text { max-width: none; }
-    }
-    @media (max-width: 420px) { .hero h1 { font-size: clamp(3.1rem, 17vw, 4.2rem); } .hero-art { height: 230px; } }
-    @media (max-width: 900px) {
       .art-strip a:nth-child(even) { top: 0; }
       .art-strip a:nth-child(3n+2) { position: relative; top: 0.8rem; }
     }
-    /* Daily Art shows the whole piece, signature included: square on phones, centered over a soft copy of itself in the wider frame */
+    @media (max-width: 420px) { .hero h1 { font-size: clamp(3.1rem, 17vw, 4.2rem); } .hero-art { height: 230px; } }
+
+    /* Daily Art preserves the full piece and signature over a soft ambient backdrop */
     .media-card .cover-full { position: relative; isolation: isolate; aspect-ratio: 16 / 10; }
     .cover-full::before { content: ""; position: absolute; inset: -24px; z-index: -1; background: var(--art) center / cover; filter: blur(18px) brightness(0.55); }
     .media-card .cover-full img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; }
@@ -476,8 +466,8 @@
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#architecture">AI Fleet</a>
+        <a href="#walkthroughs">Walkthroughs</a>
         <a href="#experience">Experience</a>
-        <a href="#thinking">Systems Thinking</a>
         <a href="#credentials">Credentials</a>
         <a class="nav-cta" href="mailto:zack@zackcovell.com">Contact</a>
       </nav>
@@ -491,24 +481,25 @@
       <div class="container">
         <div class="hero-card">
           <div class="hero-text">
-          <div class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>Architecture Walkthroughs</span>
-          </div>
-          <h1><span class="gradient-text">Zack Covell</span></h1>
-          <p class="hero-role">Technical CSM &amp; AI Workflow Architect</p>
-          <p class="hero-summary">
-            I bridge 9+ years of customer success, technical advisory, and operations with practical, self-hosted agentic AI systems. I focus on turning complex workflows into reliable, low-overhead tools that teams can actually adopt and trust.
-          </p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="https://www.linkedin.com/in/covellz" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a class="btn btn-secondary" href="https://github.com/SilverLenZ" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a class="btn btn-secondary" href="mailto:zack@zackcovell.com">zack@zackcovell.com</a>
-          </div>
-          <div class="hero-meta">
-            <div><strong>Focus:</strong> AI Ops, Workflow Architecture, Technical CSM</div>
-            <div><strong>Experience:</strong> 9+ Years in Support, Advisory &amp; Operations</div>
-          </div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>Architecture Walkthroughs</span>
+            </div>
+            <h1><span class="gradient-text">Zack Covell</span></h1>
+            <p class="hero-role">AI Workflow Architect &amp; Technical CSM</p>
+            <p class="hero-summary">
+              I bring 9+ years leading client workflows, frontline adoption, and cross-functional delivery in regulated financial services and enterprise SaaS. Outside my day job, I build and run a private 24/7 multi-agent AI fleet with security guardrails, multi-model routing, and rubric-based evaluations.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#walkthroughs">Read Walkthroughs</a>
+              <a class="btn btn-secondary" href="https://www.linkedin.com/in/covellz" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="btn btn-secondary" href="https://github.com/SilverLenZ" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="btn btn-secondary" href="mailto:zack@zackcovell.com">zack@zackcovell.com</a>
+            </div>
+            <div class="hero-meta">
+              <div><strong>Focus:</strong> AI Deployment, Workflow Architecture, Technical CSM</div>
+              <div><strong>Experience:</strong> 9+ Years in Regulated FinServ &amp; Enterprise SaaS</div>
+            </div>
           </div>
           <div class="hero-art">
             <picture><source media="(max-width: 900px)" srcset="./hero-ring-phone.svg"><img class="hero-ring" src="./hero-ring.svg" alt="" width="848" height="848"></picture>
@@ -522,10 +513,10 @@
     <section id="architecture">
       <div class="container">
         <div class="section-head" data-n="01">
-          <div class="eyebrow">Independent Engineering</div>
+          <div class="eyebrow">Independent Engineering · 2025–Present</div>
           <h2>Self-Hosted <span class="nowrap">Multi-Agent</span> AI Fleet</h2>
           <p>
-            A 24/7 multi-agent setup split across a cloud VPS, a home mini-PC, and a desktop workstation. Built for low recurring overhead, clean session memory, and practical task orchestration rather than heavy frameworks.
+            A private 24/7 multi-agent system running across a cloud VPS, a home mini-PC, and a desktop workstation. Built for model independence, tight security boundaries, lean memory, and repeatable evaluation rubrics.
           </p>
         </div>
 
@@ -538,17 +529,17 @@
                   <p class="fleet-sub">Conceptual view: how work moves, where the checks sit</p>
                   <div class="node node-owner" style="--d:0s"><strong>Human owner</strong><span>Sets goals, approves external actions</span></div>
                   <div class="wire" aria-hidden="true"><i class="tip flow"></i></div>
-                  <div class="node node-guard" style="--d:-1.5s"><strong>Guardrails and coordination</strong><span>Approval gates, A2A task bridge, MCP servers</span></div>
+                  <div class="node node-guard" style="--d:-1.5s"><strong>Guardrails and coordination</strong><span>Approval gates, A2A task bridge, OAuth 2.1 MCP servers</span></div>
                   <div class="wire" aria-hidden="true"><i class="tip flow" style="--d:-0.9s"></i></div>
                   <div class="fleet-nodes">
-                    <div class="node " style="--d:-3s"><strong>Cloud server</strong><span>Always-on agents</span></div>
-                    <div class="node " style="--d:-4.5s"><strong>Home mini-PC</strong><span>Local services and automation</span></div>
-                    <div class="node " style="--d:-6s"><strong>Desktop</strong><span>Coding and browser work</span></div>
+                    <div class="node" style="--d:-3s"><strong>Cloud server</strong><span>Always-on agents</span></div>
+                    <div class="node" style="--d:-4.5s"><strong>Home mini-PC</strong><span>Local services and automation</span></div>
+                    <div class="node" style="--d:-6s"><strong>Desktop</strong><span>Coding and browser work</span></div>
                   </div>
                   <div class="wire wire-bus" aria-hidden="true"><i class="main tip flow" style="--d:-1.8s"></i><i class="rise r1"></i><i class="rise"></i><i class="rise r3"></i><i class="bus"></i><i class="drop d1 tip flow" style="--d:-1.8s"></i><i class="drop d2 tip flow" style="--d:-2.7s"></i></div>
                   <div class="fleet-shared">
-                    <div class="node node-route" style="--d:-7.5s"><strong>Model routing</strong><span>OmniRoute gateway with provider fallbacks</span></div>
-                    <div class="node node-mem" style="--d:-2.2s"><strong>Shared memory</strong><span>Obsidian vault (PARA), short daily notes</span></div>
+                    <div class="node node-route" style="--d:-7.5s"><strong>Model routing</strong><span>OmniRoute gateway (Claude, Gemini, DeepSeek, fallbacks)</span></div>
+                    <div class="node node-mem" style="--d:-2.2s"><strong>Shared memory &amp; evals</strong><span>Obsidian PARA vault, daily notes, rubric dashboards</span></div>
                   </div>
                   <p class="fleet-foot">Deliberately simplified. No addresses, hostnames, or internal paths.</p>
                 </div>
@@ -556,7 +547,7 @@
               <a class="fleet-open" href="./architecture.jpeg" aria-label="Open the architecture diagram at full size"></a>
             </div>
             <figcaption>
-              <span>Three-node topology overview (cloud VPS, home mini-PC, desktop) with OmniRoute model routing, A2A/MCP coordination, and PARA vault memory.</span>
+              <span>Three-node topology overview (cloud VPS, home mini-PC, desktop) with OmniRoute routing, OAuth 2.1 MCP coordination, and PARA vault memory.</span>
               <span class="fleet-controls">
                 <button type="button" class="fleet-btn" data-fleet-motion aria-pressed="false" hidden>Pause motion</button>
                 <a class="fleet-btn" data-fleet-full href="./architecture.jpeg">View full size</a>
@@ -567,19 +558,46 @@
           <div class="arch-specs">
             <div class="spec-item">
               <div class="spec-label">Core Stack</div>
-              <p>Combines Hermes Agent, OpenCode, Google Antigravity, and OpenMausBot, connected over a custom A2A task bridge and MCP servers.</p>
+              <p>Coordinates Hermes Agent, OpenCode, Google Antigravity, and OpenMausBot across three Linux nodes over a custom A2A task bridge and MCP servers.</p>
             </div>
             <div class="spec-item">
-              <div class="spec-label">Model Routing</div>
-              <p>Routes requests through a self-hosted OmniRoute gateway backed by Ollama Cloud alongside free OpenRouter fallbacks to keep recurring costs lean.</p>
+              <div class="spec-label">Multi-Model Routing</div>
+              <p>Routes Anthropic Claude, Google Gemini, DeepSeek, Ollama Cloud, and free OpenRouter fallbacks through a self-hosted OmniRoute gateway to avoid single-model lock-in and cap API spend.</p>
             </div>
             <div class="spec-item">
-              <div class="spec-label">Persistent Memory</div>
-              <p>Memory lives in a Syncthing-synced Obsidian vault organized with PARA. Each agent writes concise daily notes so new sessions start with lean context instead of reloading long chat histories.</p>
+              <div class="spec-label">Memory &amp; Evals</div>
+              <p>Uses a Syncthing-synced Obsidian PARA vault with concise single-writer daily notes, paired with automated URL verification, acceptance rubrics, and offline HTML dashboards.</p>
             </div>
             <div class="spec-item">
-              <div class="spec-label">Verification &amp; Guardrails</div>
-              <p>Designed around bounded tasks, strict secret handling, backup-first workflows, and human review gates before live changes or external actions.</p>
+              <div class="spec-label">Security &amp; Guardrails</div>
+              <p>Locks down MCP access with OAuth 2.1 (PKCE) and Tailscale, screens web inputs for prompt injection, isolates agent workspaces, verifies changes with SHA-256, and requires human approval before irreversible actions.</p>
+            </div>
+          </div>
+
+          <div id="walkthroughs" class="walkthroughs-block">
+            <div class="walkthroughs-head">
+              <h3>Architecture Walkthroughs</h3>
+              <span>Public-Safe Deep Dives · <a class="inline-link" href="./demos/eval-dashboard.html">Try Interactive Eval Demo &rarr;</a></span>
+            </div>
+            <div class="grid-3">
+              <article class="walk-card">
+                <span class="walk-meta">Walkthrough 01 · 4 min read</span>
+                <h4>Multi-Model Routing &amp; Cost-Capped Failover</h4>
+                <p>How OmniRoute separates workflow logic from model vendors, routes across Claude, Gemini, DeepSeek, and free fallbacks, and fails closed on spend.</p>
+                <p class="walk-cta"><a class="inline-link" href="./walkthroughs/multi-model-routing.html">Read walkthrough &rarr;</a></p>
+              </article>
+              <article class="walk-card">
+                <span class="walk-meta">Walkthrough 02 · 4 min read</span>
+                <h4>Securing MCP, A2A Bridges &amp; HITL Gates</h4>
+                <p>Defense-in-depth patterns for multi-node agents: OAuth 2.1 (PKCE), Tailscale isolation, prompt-injection screening, SHA-256 receipts, and approval boundaries.</p>
+                <p class="walk-cta"><a class="inline-link" href="./walkthroughs/mcp-security-guardrails.html">Read walkthrough &rarr;</a></p>
+              </article>
+              <article class="walk-card">
+                <span class="walk-meta">Walkthrough 03 · 4 min read</span>
+                <h4>Lean Agent Memory &amp; Rubric-Based Evals</h4>
+                <p>Why PARA daily notes beat replaying long chat histories, and how structured acceptance rubrics verify live sources and render offline HTML dashboards.</p>
+                <p class="walk-cta"><a class="inline-link" href="./walkthroughs/memory-and-evals.html">Read walkthrough &rarr;</a></p>
+              </article>
             </div>
           </div>
         </div>
@@ -593,47 +611,52 @@
           <div class="eyebrow">Career Highlights</div>
           <h2>Operations, Customer Success &amp; Technical Advisory</h2>
           <p>
-            A track record built across regulated financial services, high-volume SaaS, and hands-on operational leadership.
+            A measurable track record across regulated financial services, high-volume enterprise SaaS, and hands-on operational leadership.
           </p>
         </div>
 
         <div class="career-stack">
           <article class="career-card">
             <div>
-              <div class="career-period">Dec 2021 - Present</div>
-              <div class="career-org">Charles Schwab</div>
+              <div class="career-period">Dec 2021 – Present</div>
+              <div class="career-org">Charles Schwab · Lone Tree, CO</div>
             </div>
             <div class="career-body">
-              <h3>Client Service &amp; Technical Support Operations</h3>
-              <p>
-                Supporting clients and workflows inside a regulated financial services environment where accuracy, clear communication, and calm problem-solving matter every day.
-              </p>
-            </div>
-          </article>
-
-          <article class="career-card">
-            <div>
-              <div class="career-period">4 yrs 2 mos</div>
-              <div class="career-org">Stamps.com</div>
-            </div>
-            <div class="career-body">
-              <h3>SaaS Customer Success &amp; Account Advisory</h3>
-              <p>
-                Four-plus years guiding high-volume shipping and e-commerce customers through onboarding, platform troubleshooting, workflow optimization, and long-term retention.
-              </p>
-            </div>
-          </article>
-
-          <article class="career-card">
-            <div>
-              <div class="career-period">Earlier Foundation</div>
-              <div class="career-org">Construction &amp; Records</div>
-            </div>
-            <div class="career-body">
-              <h3>Construction Leadership &amp; Large-Scale Document Coordination</h3>
+              <h3>Advisor Services Enhanced Specialist</h3>
               <ul class="career-list">
-                <li><strong>PLANT NYC, Joshua Tree (2015):</strong> Lead construction supervisor for the building and renovation of two homes, managing up to 14 employees and subcontractors. The Spikehorn desert property later appeared in a <a class="inline-link" href="https://www.vogue.com/article/billy-farrell-bfa-bethanie-brady-wedding" target="_blank" rel="noopener noreferrer"><em>Vogue</em> feature</a>.</li>
-                <li><strong>MullinTBG, a Prudential Financial company:</strong> Led the cataloging and off-site storage of 800,000 confidential documents in the records center.</li>
+                <li><strong>Org-Wide Workflow Improvements:</strong> Named top monthly contributor in the Advisor Services Continuous Improvement Program (April 2025) after two workflow and alert improvements were rolled out across the organization.</li>
+                <li><strong>Measured Operational Impact:</strong> Beat 2024 productivity target by 34%, finished 2025 at or near the top of the team across core metrics, and cut average inbound handle time 12% year over year while improving first-call resolution.</li>
+                <li><strong>Technical Escalations &amp; Advisory:</strong> Served as Tech Ambassador and proxy/reorganization SME resolving DocuSign authentication and envelope issues, coordinating large-scale corporate-action processing for external advisor firms, and coaching remote colleagues in Microsoft Teams.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="career-card">
+            <div>
+              <div class="career-period">Nov 2017 – Dec 2021</div>
+              <div class="career-org">Stamps.com · El Segundo, CA</div>
+            </div>
+            <div class="career-body">
+              <h3>Coach &amp; New-Hire Trainer; Senior Technical Support Specialist</h3>
+              <ul class="career-list">
+                <li><strong>Top-Tier Consistency:</strong> Earned 5/5 on three consecutive annual reviews (the only employee among 1,600 across eight countries) and received the Rock Star Award three times.</li>
+                <li><strong>Onboarding &amp; Playbooks:</strong> Led new-hire onboarding cohorts, built support documentation and playbooks, and coached 85 technical support representatives in a high-volume SaaS contact center.</li>
+                <li><strong>Product Feedback Loop:</strong> Wrote SOPs, built QA workflows, tested software releases against acceptance checks, and filed reproducible Jira bug reports so Engineering could isolate frontline friction and ship fixes.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="career-card">
+            <div>
+              <div class="career-period">2004 – 2017</div>
+              <div class="career-org">Earlier Foundation</div>
+            </div>
+            <div class="career-body">
+              <h3>Compliance Records &amp; Field Operations Leadership</h3>
+              <ul class="career-list">
+                <li><strong>Prudential Financial (MullinTBG) (Dec 2015 – Jul 2017):</strong> Ran record-center operations for 800,000 confidential investment documents under strict audit and compliance rules, introducing a labeling system adopted across daily operations.</li>
+                <li><strong>PLANT NYC, Joshua Tree (Mar 2015 – Nov 2015):</strong> Senior Construction Project Manager leading a 14-person team across schedules, payroll, subcontractors, and purchasing for two Spikehorn Desert Retreats later featured in a <a class="inline-link" href="https://www.vogue.com/article/billy-farrell-bfa-bethanie-brady-wedding" target="_blank" rel="noopener noreferrer"><em>Vogue</em> feature</a>.</li>
+                <li><strong>Covell Enterprises LLC (Feb 2004 – Dec 2011):</strong> Founded and ran a commercial and residential contracting business, managing crews and subcontractors of up to 20 people.</li>
               </ul>
             </div>
           </article>
@@ -671,20 +694,63 @@
         </div>
 
         <div class="tag-row" aria-label="Core themes">
-          <span class="tag">Workflow Architecture</span>
+          <span class="tag">AI Workflow Deployment</span>
           <span class="tag">Customer Adoption</span>
           <span class="tag">Multi-Agent Orchestration</span>
-          <span class="tag">Operational Rigor</span>
+          <span class="tag">Evaluation Rubrics</span>
           <span class="tag">Human-in-the-Loop AI</span>
-          <span class="tag">Iterative Shipping</span>
+          <span class="tag">Operational Rigor</span>
         </div>
+      </div>
+    </section>
+
+    <!-- Credentials -->
+    <section id="credentials">
+      <div class="container">
+        <div class="section-head" data-n="04">
+          <div class="eyebrow">Credentials</div>
+          <h2>Licensing &amp; Education</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="cred-card">
+            <span class="cred-year">2025</span>
+            <span class="cred-title">FINRA SIE</span>
+            <span class="cred-note">Securities Industry Essentials</span>
+          </div>
+          <div class="cred-card">
+            <span class="cred-year">Sep 2008 – Dec 2009</span>
+            <span class="cred-title">M.S., Marine Resource Management</span>
+            <span class="cred-note">Oregon State University</span>
+          </div>
+          <div class="cred-card">
+            <span class="cred-year">Jul 2003</span>
+            <span class="cred-title">B.S. in Management</span>
+            <span class="cred-note">University of Phoenix</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Published Research -->
+    <section id="research">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Writing &amp; Research</div>
+          <h2>Published Research</h2>
+        </div>
+        <article class="card">
+          <h3>Ocean Space, Ocean Place: The Human Dimensions of Wave Energy in Oregon</h3>
+          <p>Co-author. <em>Oceanography</em> 23(2), 2010.</p>
+          <p><a class="inline-link" href="https://tos.org/oceanography/article/ocean-space-ocean-place-the-human-dimensions-of-wave-energy-in-oregon" target="_blank" rel="noopener noreferrer">Read the article</a></p>
+        </article>
       </div>
     </section>
 
     <!-- Creative & Geometric Systems -->
     <section id="creative">
       <div class="container">
-        <div class="section-head" data-n="04">
+        <div class="section-head" data-n="05">
           <div class="eyebrow">Range &amp; Exploration</div>
           <h2>Creative &amp; Geometric Systems</h2>
         </div>
@@ -704,7 +770,7 @@
             <div class="card-body">
               <h3>Daily Art</h3>
               <p>A rotating archive of 302 digital works on sacred geometry, music, myth, and color, made between 2011 and 2015.</p>
-              <p><a class="inline-link" href="https://silverlenz.github.io/daily-art/" target="_blank" rel="noopener noreferrer">Open the gallery</a></p>
+              <p class="card-cta"><a class="inline-link" href="https://silverlenz.github.io/daily-art/" target="_blank" rel="noopener noreferrer">Open the gallery</a></p>
             </div>
           </article>
           <article class="card media-card">
@@ -712,7 +778,7 @@
             <div class="card-body">
               <h3>The Pattern Observatory</h3>
               <p>A second way into the same archive: every piece in one room, in order or shuffled.</p>
-              <p><a class="inline-link" href="https://silverlenz.github.io/zack-art/" target="_blank" rel="noopener noreferrer">Visit the observatory</a></p>
+              <p class="card-cta"><a class="inline-link" href="https://silverlenz.github.io/zack-art/" target="_blank" rel="noopener noreferrer">Visit the observatory</a></p>
             </div>
           </article>
           <article class="card media-card">
@@ -720,53 +786,10 @@
             <div class="card-body">
               <h3>Hear That Math</h3>
               <p>Short sound-first videos on intervals, harmonics, and tuning: hear two sounds, then see the math and geometry behind them.</p>
-              <p><a class="inline-link" href="https://www.instagram.com/hearthatmath" target="_blank" rel="noopener noreferrer">Listen on Instagram</a></p>
+              <p class="card-cta"><a class="inline-link" href="https://www.instagram.com/hearthatmath" target="_blank" rel="noopener noreferrer">Listen on Instagram</a></p>
             </div>
           </article>
         </div>
-      </div>
-    </section>
-
-    <!-- Credentials -->
-    <section id="credentials">
-      <div class="container">
-        <div class="section-head" data-n="05">
-          <div class="eyebrow">Credentials</div>
-          <h2>Licensing &amp; Education</h2>
-        </div>
-
-        <div class="grid-3">
-          <div class="cred-card">
-            <span class="cred-year">2025</span>
-            <span class="cred-title">FINRA SIE</span>
-            <span class="cred-note">Securities Industry Essentials</span>
-          </div>
-          <div class="cred-card">
-            <span class="cred-year">Sep 2008 to Dec 2009</span>
-            <span class="cred-title">M.S., Marine Resource Management</span>
-            <span class="cred-note">Oregon State University</span>
-          </div>
-          <div class="cred-card">
-            <span class="cred-year">July 2003</span>
-            <span class="cred-title">B.S. in Management</span>
-            <span class="cred-note">University of Phoenix</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Published Research -->
-    <section id="research">
-      <div class="container">
-        <div class="section-head" data-n="06">
-          <div class="eyebrow">Writing &amp; Research</div>
-          <h2>Published Research</h2>
-        </div>
-        <article class="card">
-          <h3>Ocean Space, Ocean Place: The Human Dimensions of Wave Energy in Oregon</h3>
-          <p>Co-author. <em>Oceanography</em> 23(2), 2010.</p>
-          <p><a class="inline-link" href="https://tos.org/oceanography/article/ocean-space-ocean-place-the-human-dimensions-of-wave-energy-in-oregon" target="_blank" rel="noopener noreferrer">Read the article</a></p>
-        </article>
       </div>
     </section>
 
@@ -777,7 +800,7 @@
           <div class="eyebrow">Let's Talk</div>
           <h2>Walk Through the Architecture</h2>
           <p>
-            Happy to walk through the multi-agent architecture live or share how I approach workflow design.
+            Happy to walk through the multi-agent architecture live or share how I approach AI workflow deployment and client adoption.
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" href="mailto:zack@zackcovell.com">Email Zack</a>
@@ -793,6 +816,7 @@
     <div class="container footer-inner">
       <div>&copy; 2026 Zack Covell</div>
       <div class="footer-links">
+        <a href="#walkthroughs">Walkthroughs</a>
         <a href="https://www.linkedin.com/in/covellz" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://github.com/SilverLenZ" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:zack@zackcovell.com">Email</a>
@@ -832,11 +856,11 @@
             });
           });
         }, { rootMargin: '-45% 0px -50% 0px' });
-        document.querySelectorAll('main > section').forEach(function (s) { spy.observe(s); });
+        document.querySelectorAll('main > section, #walkthroughs').forEach(function (s) { spy.observe(s); });
       }
 
       if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        document.querySelectorAll('.card, .spec-item, .career-card, .cred-card').forEach(function (el) {
+        document.querySelectorAll('.card, .spec-item, .career-card, .cred-card, .walk-card').forEach(function (el) {
           el.classList.add('spot');
           el.addEventListener('pointermove', function (e) {
             var r = el.getBoundingClientRect();
@@ -846,7 +870,6 @@
         });
       }
 
-      /* Content is visible by default. It is only hidden for the entrance when motion is allowed and the observer exists. */
       if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       var reveal = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
@@ -854,14 +877,13 @@
           e.target.classList.add('in');
           reveal.unobserve(e.target);
         });
-      }, { rootMargin: '0px 0px -6% 0px' });
-      document.querySelectorAll('.section-head, .arch-figure, .spec-item, .career-card, .grid-3 > *, .tag-row, .creative-intro, .art-strip a, #research .card, .cta-panel').forEach(function (el) {
+      }, { rootMargin: '0px 0px -2% 0px' });
+      document.querySelectorAll('.section-head, .arch-figure, .spec-item, .walk-card, .career-card, .grid-3 > *, .tag-row, .creative-intro, .art-strip a, #research .card, .cta-panel').forEach(function (el) {
         var i = Array.prototype.indexOf.call(el.parentNode.children, el);
         el.style.setProperty('--i', el.matches('.section-head, .tag-row, .creative-intro, .arch-figure') ? 0 : i);
         el.classList.add('reveal');
         reveal.observe(el);
       });
-      /* Keyboard focus must never land on something still waiting to appear. */
       document.addEventListener('focusin', function (e) {
         var el = e.target.closest('.reveal');
         if (el) el.classList.add('in');

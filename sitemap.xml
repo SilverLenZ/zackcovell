@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://zackcovell.com/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://zackcovell.com/walkthroughs/multi-model-routing.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zackcovell.com/walkthroughs/mcp-security-guardrails.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zackcovell.com/walkthroughs/memory-and-evals.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zackcovell.com/demos/eval-dashboard.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.7</priority>
+  </url>
+</urlset>
