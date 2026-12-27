@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Securing MCP, A2A Bridges &amp; HITL Gates | Zack Covell</title>
+  <meta name="description" content="How Zack Covell locks down a three-node multi-agent AI fleet with OAuth 2.1 (PKCE), Tailscale, workspace isolation, rule-based prompt-injection screening, and human-in-the-loop approval gates.">
+  <meta name="theme-color" content="#0B1120">
+  <link rel="canonical" href="https://zackcovell.com/walkthroughs/mcp-security-guardrails.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B1120'/%3E%3Cg fill='none' stroke='%2338BDF8' stroke-width='1.6'%3E%3Ccircle cx='16' cy='11' r='7'/%3E%3Ccircle cx='11.7' cy='18.5' r='7' stroke='%2334D399'/%3E%3Ccircle cx='20.3' cy='18.5' r='7'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./walkthrough.css">
+  <style>:root { --accent: #3DDCA4; }</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">ZC</span>
+        <span>Zack Covell</span>
+      </a>
+      <nav class="nav-links" aria-label="Walkthrough navigation">
+        <a href="./multi-model-routing.html">Model Routing</a>
+        <a href="./mcp-security-guardrails.html" aria-current="page">Security &amp; HITL</a>
+        <a href="./memory-and-evals.html">Memory &amp; Evals</a>
+        <a class="nav-cta" href="mailto:zack@zackcovell.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <header class="article-hero">
+      <a class="back-link" href="../index.html#walkthroughs">&larr; Back to Overview</a>
+      <div class="eyebrow">Architecture Walkthrough 02</div>
+      <h1>Securing MCP, A2A Bridges &amp; Human-in-the-Loop Gates</h1>
+      <p class="lead">
+        Defense-in-depth patterns for giving autonomous agents useful tools across three Linux machines without handing them unrestricted access to production systems or external accounts.
+      </p>
+      <div class="meta-row">
+        <span>Stack: MCP · OAuth 2.1 (PKCE) · Tailscale · A2A Bridge · SHA-256 Receipts</span>
+        <span>4 min read</span>
+      </div>
+    </header>
+
+    <article class="article-body">
+      <section class="article-section">
+        <h2>Why Prompt Instructions Are Not a Security Boundary</h2>
+        <p>
+          Telling an agent in a system prompt not to touch sensitive files or send unapproved messages is helpful for day-to-day behavior, but it is not an enforcement layer. Untrusted web pages, third-party emails, and misparsed tool outputs can all inject adversarial instructions.
+        </p>
+        <p>
+          The fleet treats every agent as a bounded worker operating inside explicit infrastructure guardrails: network isolation, scoped OAuth credentials, workspace boundaries, deterministic screening, and human approval before anything irreversible.
+        </p>
+      </section>
+
+      <section class="article-section">
+        <h2>Five Guardrail Layers</h2>
+        <div class="step-grid">
+          <div class="step-card">
+            <span class="step-num">Layer 01</span>
+            <h3>OAuth 2.1 (PKCE) + Tailscale</h3>
+            <p>MCP servers do not sit open on the public internet with static shared keys. Remote MCP connections require OAuth 2.1 with PKCE, while node-to-node services stay inside a private Tailscale mesh.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">Layer 02</span>
+            <h3>Per-Agent Workspace Isolation</h3>
+            <p>Each agent runs inside its own scoped directory with explicit read allowlists and secret denylists. Read-only inspection tools strip credential patterns before returning output.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">Layer 03</span>
+            <h3>Rule-Based Injection Screening</h3>
+            <p>Untrusted web content passes through deterministic screening rules before entering downstream reasoning loops, catching obvious override attempts before they reach tool execution.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">Layer 04</span>
+            <h3>Staged Changes &amp; SHA-256 Receipts</h3>
+            <p>Script and config updates are written to staging first, syntax-validated without execution, hashed with SHA-256, and applied atomically with automatic backups so rollbacks are trivial.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="article-section">
+        <h2>Human-in-the-Loop (HITL) Approval Boundaries</h2>
+        <p>
+          Autonomy is split cleanly between reversible internal work and irreversible external actions. Agents can gather data, verify links, run read-only health checks, and stage drafts around the clock, while external mutations require an explicit human confirmation step.
+        </p>
+        <ul>
+          <li><strong>Autonomous (Read &amp; Stage):</strong> Live health snapshots, log checks, web research, rubric scoring, local file staging, and daily memory notes.</li>
+          <li><strong>Human-Approved (Mutate &amp; External):</strong> Submitting applications, sending external emails or messages, restarting production services, or applying staged code changes to live paths.</li>
+          <li><strong>Pull-on-Demand Coordination:</strong> Interactive web agents participate on the custom A2A bridge as pull-on-demand queues rather than unmonitored push triggers, preventing accidental feedback loops.</li>
+        </ul>
+      </section>
+
+      <section class="article-section">
+        <h2>Translating This to Regulated Teams</h2>
+        <p>
+          Working inside regulated financial services at Charles Schwab taught a simple lesson: teams adopt automation only when they can see the boundary between safe exploration and irreversible action. Putting clear approval gates and audit receipts in the architecture builds trust with security reviewers and frontline operators alike.
+        </p>
+        <div class="callout">
+          <div class="callout-title">Public-Safe Scope Note</div>
+          <p>Specific endpoints, credentials, and internal service layouts are intentionally excluded. Full architectural trade-offs and security review patterns are available in a live walkthrough.</p>
+        </div>
+      </section>
+
+      <nav class="walkthrough-nav" aria-label="More walkthroughs">
+        <a class="walkthrough-link" href="./multi-model-routing.html">
+          <span>Previous Walkthrough</span>
+          <strong>&larr; Multi-Model Routing &amp; Failover</strong>
+        </a>
+        <a class="walkthrough-link" href="./memory-and-evals.html">
+          <span>Next Walkthrough</span>
+          <strong>Lean Memory &amp; Rubric Evals &rarr;</strong>
+        </a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>&copy; 2026 Zack Covell</div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="https://www.linkedin.com/in/covellz" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/SilverLenZ" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:zack@zackcovell.com">Email</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

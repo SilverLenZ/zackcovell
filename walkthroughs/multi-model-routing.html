@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Model Routing &amp; Cost-Capped Failover | Zack Covell</title>
+  <meta name="description" content="How Zack Covell routes Anthropic Claude, Google Gemini, DeepSeek, Ollama Cloud, and free OpenRouter fallbacks through a self-hosted OmniRoute gateway without single-model lock-in.">
+  <meta name="theme-color" content="#0B1120">
+  <link rel="canonical" href="https://zackcovell.com/walkthroughs/multi-model-routing.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B1120'/%3E%3Cg fill='none' stroke='%2338BDF8' stroke-width='1.6'%3E%3Ccircle cx='16' cy='11' r='7'/%3E%3Ccircle cx='11.7' cy='18.5' r='7' stroke='%2334D399'/%3E%3Ccircle cx='20.3' cy='18.5' r='7'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./walkthrough.css">
+  <style>:root { --accent: #48C6FA; }</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">ZC</span>
+        <span>Zack Covell</span>
+      </a>
+      <nav class="nav-links" aria-label="Walkthrough navigation">
+        <a href="./multi-model-routing.html" aria-current="page">Model Routing</a>
+        <a href="./mcp-security-guardrails.html">Security &amp; HITL</a>
+        <a href="./memory-and-evals.html">Memory &amp; Evals</a>
+        <a class="nav-cta" href="mailto:zack@zackcovell.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <header class="article-hero">
+      <a class="back-link" href="../index.html#walkthroughs">&larr; Back to Overview</a>
+      <div class="eyebrow">Architecture Walkthrough 01</div>
+      <h1>Multi-Model Routing &amp; Cost-Capped Failover</h1>
+      <p class="lead">
+        How a self-hosted OmniRoute gateway decouples 24/7 autonomous agents from any single model vendor while keeping recurring API spend predictable.
+      </p>
+      <div class="meta-row">
+        <span>Stack: OmniRoute · Claude · Gemini · DeepSeek · Ollama Cloud · OpenRouter</span>
+        <span>4 min read</span>
+      </div>
+    </header>
+
+    <article class="article-body">
+      <section class="article-section">
+        <h2>The Operational Problem</h2>
+        <p>
+          Running always-on agents across multiple machines exposes two failure modes quickly: provider outages (rate limits, transient 5xx responses, deprecated free-tier endpoints) and runaway token burn when an automated loop retries on an expensive frontier model.
+        </p>
+        <p>
+          Hardcoding a single model provider inside every agent config creates brittle workflows and vendor lock-in. Instead, every agent in the fleet talks to a self-hosted <code>OmniRoute</code> gateway that exposes stable virtual combo aliases and handles fallback routing centrally.
+        </p>
+      </section>
+
+      <section class="article-section">
+        <h2>Routing Tiers by Workload</h2>
+        <p>
+          Rather than sending every heartbeat, web check, and complex reasoning pass to the same model, workloads are grouped by cost tolerance, context length, and failure sensitivity.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Workload Tier</th>
+                <th>Routing Policy</th>
+                <th>Design Goal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Interactive &amp; Heavy Reasoning</strong></td>
+                <td>Anthropic Claude and Google Gemini tiers matched to context size and first-shot accuracy needs.</td>
+                <td>Preserve frontier reasoning for synthesis, coding, and high-stakes reviews without burning quota on routine polling.</td>
+              </tr>
+              <tr>
+                <td><strong>Daily Fleet Execution</strong></td>
+                <td>DeepSeek via paid Ollama Cloud subscription behind OmniRoute priority combos.</td>
+                <td>Predictable flat-rate recurring cost for always-on research, triage, and scheduled summaries.</td>
+              </tr>
+              <tr>
+                <td><strong>Background Loops &amp; Aux Tasks</strong></td>
+                <td>Strict free-only fallback ladder across OpenRouter and free inference providers.</td>
+                <td>Zero surprise spend: if every free route in the combo is unavailable, the loop fails closed instead of falling through to a paid tier.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="article-section">
+        <h2>Four Rules That Keep Routing Reliable</h2>
+        <div class="step-grid">
+          <div class="step-card">
+            <span class="step-num">Rule 01</span>
+            <h3>Virtual Combo Aliases</h3>
+            <p>Agents call logical combo names instead of raw provider model IDs. Swapping out a retired or rate-limited endpoint takes one gateway update rather than reconfiguring every agent.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">Rule 02</span>
+            <h3>Fail Closed on Spend</h3>
+            <p>Autonomous background loops use explicit free-only combos. A stalled job is recoverable on the next cycle; an unbudgeted overnight retry loop is not.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">Rule 03</span>
+            <h3>Health-Checked Fallbacks</h3>
+            <p>Before promoting a fallback model into a production combo, each candidate is smoke-tested for HTTP 200 latency, tool-call stability, and timeout ceilings.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">Rule 04</span>
+            <h3>No Single-Vendor Lock-In</h3>
+            <p>Prompts, evaluation rubrics, and tool schemas stay model-agnostic so any workflow can move between Claude, Gemini, and DeepSeek as pricing or quality shifts.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="article-section">
+        <h2>Why This Matters for Enterprise Deployments</h2>
+        <p>
+          Public-sector and regulated enterprise teams face the exact same constraints at larger scale: procurement cycles, model governance reviews, budget predictability, and uptime expectations. Separating workflow logic from model selection lets deployment teams evaluate new models against live acceptance rubrics before switching traffic.
+        </p>
+        <div class="callout">
+          <div class="callout-title">Public-Safe Scope Note</div>
+          <p>All internal hostnames, Tailscale addresses, API credentials, and private config paths are intentionally omitted. Happy to walk through the routing architecture live during technical interviews.</p>
+        </div>
+      </section>
+
+      <nav class="walkthrough-nav" aria-label="More walkthroughs">
+        <a class="walkthrough-link" href="../index.html#walkthroughs">
+          <span>Overview</span>
+          <strong>&larr; Back to zackcovell.com</strong>
+        </a>
+        <a class="walkthrough-link" href="./mcp-security-guardrails.html">
+          <span>Next Walkthrough</span>
+          <strong>Securing MCP, A2A &amp; HITL Gates &rarr;</strong>
+        </a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>&copy; 2026 Zack Covell</div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="https://www.linkedin.com/in/covellz" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/SilverLenZ" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:zack@zackcovell.com">Email</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

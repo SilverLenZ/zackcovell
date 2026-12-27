@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lean Agent Memory &amp; Rubric-Based Evaluation | Zack Covell</title>
+  <meta name="description" content="How Zack Covell keeps multi-agent sessions fast with a Syncthing-synced Obsidian PARA vault and validates outputs through automated rubric-based evaluations and offline HTML dashboards.">
+  <meta name="theme-color" content="#0B1120">
+  <link rel="canonical" href="https://zackcovell.com/walkthroughs/memory-and-evals.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B1120'/%3E%3Cg fill='none' stroke='%2338BDF8' stroke-width='1.6'%3E%3Ccircle cx='16' cy='11' r='7'/%3E%3Ccircle cx='11.7' cy='18.5' r='7' stroke='%2334D399'/%3E%3Ccircle cx='20.3' cy='18.5' r='7'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./walkthrough.css">
+  <style>:root { --accent: #B79CFF; }</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">ZC</span>
+        <span>Zack Covell</span>
+      </a>
+      <nav class="nav-links" aria-label="Walkthrough navigation">
+        <a href="./multi-model-routing.html">Model Routing</a>
+        <a href="./mcp-security-guardrails.html">Security &amp; HITL</a>
+        <a href="./memory-and-evals.html" aria-current="page">Memory &amp; Evals</a>
+        <a class="nav-cta" href="mailto:zack@zackcovell.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <header class="article-hero">
+      <a class="back-link" href="../index.html#walkthroughs">&larr; Back to Overview</a>
+      <div class="eyebrow">Architecture Walkthrough 03</div>
+      <h1>Lean Agent Memory &amp; Rubric-Based Evaluation</h1>
+      <p class="lead">
+        Keeping multi-agent sessions accurate over weeks of operation by replacing bloated chat transcripts with structured PARA notes, live verification checks, and repeatable scoring rubrics.
+      </p>
+      <div class="meta-row">
+        <span>Stack: Obsidian (PARA) · Syncthing · Acceptance Rubrics · Offline HTML Dashboards</span>
+        <span>4 min read</span>
+      </div>
+    </header>
+
+    <article class="article-body">
+      <section class="article-section">
+        <h2>Why Long Chat Histories Break Agent Workflows</h2>
+        <p>
+          Reloading weeks of raw conversation transcripts into every new agent session drives up latency, inflates token cost, and causes models to act on stale assumptions or superseded decisions.
+        </p>
+        <p>
+          To keep context lean and human-readable, shared fleet memory lives in plain Markdown inside an Obsidian vault organized with the PARA method (Projects, Areas, Resources, Archives) and synchronized across nodes with Syncthing.
+        </p>
+      </section>
+
+      <section class="article-section">
+        <h2>Single-Writer Daily Notes &amp; Coordinator Roll-Ups</h2>
+        <ul>
+          <li><strong>No Write Collisions:</strong> Each agent writes only to its own dated daily note, avoiding merge conflicts when multiple machines sync concurrently.</li>
+          <li><strong>Distilled Startup Context:</strong> New sessions load only active project briefs, current runbooks, and recent verified findings instead of replaying raw logs.</li>
+          <li><strong>Archive Hygiene:</strong> Completed or closed initiatives move cleanly into dated archive folders so active agents never confuse retired experiments with live priorities.</li>
+        </ul>
+      </section>
+
+      <section class="article-section">
+        <h2>Automated Evaluation &amp; Acceptance Rubrics</h2>
+        <p>
+          Good agent workflows should be judged on verifiable outcomes, not fluent prose. For recurring discovery and research pipelines, outputs pass through a structured evaluation workflow before reaching a human decision screen:
+        </p>
+        <div class="step-grid">
+          <div class="step-card">
+            <span class="step-num">Step 01</span>
+            <h3>Live Source Verification</h3>
+            <p>Candidate URLs and postings are checked live rather than trusted from cached snippets, filtering out expired links or dead pages automatically.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">Step 02</span>
+            <h3>Weighted Rubric Scoring</h3>
+            <p>Each item is scored against explicit acceptance criteria (fit, constraints, hard exclusions, and minimum thresholds) so weak matches are dropped consistently.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">Step 03</span>
+            <h3>Deduplication &amp; State Tracking</h3>
+            <p>Results reconcile against persistent trackers so recurring sweeps surface only net-new signal and never overwrite manually reviewed items.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">Step 04</span>
+            <h3>Offline HTML Dashboards</h3>
+            <p>Summaries compile into self-contained HTML dashboards and clean tables that can be scanned in seconds without opening a terminal or hunting through raw JSON.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="article-section">
+        <h2>Turning Field Findings into Product &amp; Playbook Improvements</h2>
+        <p>
+          Every recurring failure in an agent loop is treated the same way I handled escalations at Charles Schwab and Stamps.com: document the root cause, tighten the acceptance check or playbook, and verify the fix holds on the next run.
+        </p>
+        <div class="callout">
+          <div class="callout-title">Public-Safe Scope Note</div>
+          <p>Vault paths, private trackers, and personal datasets are kept off public hosts. Happy to share anonymized rubric templates and dashboard examples live.</p>
+        </div>
+      </section>
+
+      <nav class="walkthrough-nav" aria-label="More walkthroughs">
+        <a class="walkthrough-link" href="./mcp-security-guardrails.html">
+          <span>Previous Walkthrough</span>
+          <strong>&larr; Securing MCP, A2A &amp; HITL Gates</strong>
+        </a>
+        <a class="walkthrough-link" href="../index.html#contact">
+          <span>Let's Talk</span>
+          <strong>Walk Through the Architecture Live &rarr;</strong>
+        </a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>&copy; 2026 Zack Covell</div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="https://www.linkedin.com/in/covellz" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/SilverLenZ" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:zack@zackcovell.com">Email</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
