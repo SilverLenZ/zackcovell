@@ -631,6 +631,15 @@
     .inline-link { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
     .creative-intro { max-width: 68ch; margin-bottom: 1.5rem; }
     section[id] { scroll-margin-top: 68px; }
+    .art-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.6rem; margin-bottom: 1.25rem; }
+    .art-strip a { display: block; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border-strong); background: var(--surface); aspect-ratio: 1; }
+    .art-strip img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .media-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+    .media-card .cover { display: block; border-bottom: 1px solid var(--border); }
+    .media-card .cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+    .media-card .card-body { padding: 1.25rem 1.4rem 1.4rem; }
+    .media-card .card-body p + p { margin-top: 0.75rem; }
+    @media (max-width: 720px) { .art-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; } }
   </style>
 </head>
 <body>
@@ -823,21 +832,38 @@
         </div>
 
         <p class="creative-intro">Alongside technical work, I explore sacred geometry, daily art and harmonic pattern studies. Treating creative practice as a systems exercise sharpens visual clarity, patience and constraint-driven design.</p>
+        <div class="art-strip">
+          <a href="https://silverlenz.github.io/daily-art/" target="_blank" rel="noopener noreferrer"><img src="./art-1.webp" alt="Digital artwork by Zack Covell: an eye inside blue and green spiral rings" width="420" height="420" loading="lazy"></a>
+          <a href="https://silverlenz.github.io/daily-art/" target="_blank" rel="noopener noreferrer"><img src="./art-2.webp" alt="Digital artwork by Zack Covell: overlapping multicolor circles around a central rosette" width="420" height="420" loading="lazy"></a>
+          <a href="https://silverlenz.github.io/daily-art/" target="_blank" rel="noopener noreferrer"><img src="./art-3.webp" alt="Digital artwork by Zack Covell: nested hexagons and cubes in gold and blue" width="420" height="420" loading="lazy"></a>
+          <a href="https://silverlenz.github.io/daily-art/" target="_blank" rel="noopener noreferrer"><img src="./art-4.webp" alt="Digital artwork by Zack Covell: a lattice of circles and star lines on black" width="420" height="420" loading="lazy"></a>
+          <a href="https://silverlenz.github.io/daily-art/" target="_blank" rel="noopener noreferrer"><img src="./art-5.webp" alt="Digital artwork by Zack Covell: an eye between two rainbow tori" width="420" height="420" loading="lazy"></a>
+          <a href="https://silverlenz.github.io/daily-art/" target="_blank" rel="noopener noreferrer"><img src="./art-6.webp" alt="Digital artwork by Zack Covell: a figure of connected nodes above a globe in blue light" width="420" height="420" loading="lazy"></a>
+        </div>
         <div class="grid-3">
-          <article class="card">
-            <h3>Daily Art</h3>
-            <p>A rotating archive of 302 digital works on sacred geometry, music, myth and color, made between 2011 and 2015.</p>
-            <p><a class="inline-link" href="https://silverlenz.github.io/daily-art/" target="_blank" rel="noopener noreferrer">Open the gallery</a></p>
+          <article class="card media-card">
+            <a class="cover" href="https://silverlenz.github.io/daily-art/" target="_blank" rel="noopener noreferrer"><img src="./daily-art.webp" alt="Digital artwork by Zack Covell: a meditating figure framed by geometry against a large orange moon" width="720" height="450" loading="lazy"></a>
+            <div class="card-body">
+              <h3>Daily Art</h3>
+              <p>A rotating archive of 302 digital works on sacred geometry, music, myth and color, made between 2011 and 2015.</p>
+              <p><a class="inline-link" href="https://silverlenz.github.io/daily-art/" target="_blank" rel="noopener noreferrer">Open the gallery</a></p>
+            </div>
           </article>
-          <article class="card">
-            <h3>The Pattern Observatory</h3>
-            <p>A second way into the same archive: every piece in one room, in order or shuffled.</p>
-            <p><a class="inline-link" href="https://silverlenz.github.io/zack-art/" target="_blank" rel="noopener noreferrer">Visit the observatory</a></p>
+          <article class="card media-card">
+            <a class="cover" href="https://silverlenz.github.io/zack-art/" target="_blank" rel="noopener noreferrer"><img src="./observatory.webp" alt="The Pattern Observatory home page, a dark gallery view of the art archive" width="720" height="450" loading="lazy"></a>
+            <div class="card-body">
+              <h3>The Pattern Observatory</h3>
+              <p>A second way into the same archive: every piece in one room, in order or shuffled.</p>
+              <p><a class="inline-link" href="https://silverlenz.github.io/zack-art/" target="_blank" rel="noopener noreferrer">Visit the observatory</a></p>
+            </div>
           </article>
-          <article class="card">
-            <h3>Hear That Math</h3>
-            <p>Short sound-first videos on intervals, harmonics and tuning: hear two sounds, then see the math and geometry behind them.</p>
-            <p><a class="inline-link" href="https://www.instagram.com/hearthatmath" target="_blank" rel="noopener noreferrer">Listen on Instagram</a></p>
+          <article class="card media-card">
+            <a class="cover" href="https://www.instagram.com/hearthatmath" target="_blank" rel="noopener noreferrer"><img src="./hear-that-math.svg" alt="Diagram of a perfect fifth: a 3 to 2 Lissajous curve and the combined waveform of 216 Hz and 324 Hz" width="720" height="450" loading="lazy"></a>
+            <div class="card-body">
+              <h3>Hear That Math</h3>
+              <p>Short sound-first videos on intervals, harmonics and tuning: hear two sounds, then see the math and geometry behind them.</p>
+              <p><a class="inline-link" href="https://www.instagram.com/hearthatmath" target="_blank" rel="noopener noreferrer">Listen on Instagram</a></p>
+            </div>
           </article>
         </div>
       </div>
