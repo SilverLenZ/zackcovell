@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sample Rubric Evaluation Dashboard | Zack Covell</title>
+  <meta name="description" content="Public-safe, offline-capable HTML dashboard demonstrating Zack Covell's weighted acceptance rubric, live-check gating, and human-in-the-loop review workflow.">
+  <meta name="theme-color" content="#0B1120">
+  <link rel="canonical" href="https://zackcovell.com/demos/eval-dashboard.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B1120'/%3E%3Cg fill='none' stroke='%2338BDF8' stroke-width='1.6'%3E%3Ccircle cx='16' cy='11' r='7'/%3E%3Ccircle cx='11.7' cy='18.5' r='7' stroke='%2334D399'/%3E%3Ccircle cx='20.3' cy='18.5' r='7'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../walkthroughs/walkthrough.css">
+  <style>
+    :root { --accent: #3DDCA4; --max-w: 1120px; }
+    .demo-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+      padding: 0.85rem 1.15rem; margin-bottom: 1.75rem; border-radius: var(--radius-sm);
+      border: 1px solid rgba(245, 193, 92, 0.35); background: rgba(245, 193, 92, 0.08);
+      font-size: 0.9rem; color: #F5E6C4;
+    }
+    .demo-banner strong { color: var(--gold); font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 0.5rem; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.75rem; }
+    .kpi-card { padding: 1.2rem 1.3rem; border-radius: var(--radius-sm); border: 1px solid var(--border); background: linear-gradient(165deg, rgba(61, 220, 164, 0.08), #0E1526 65%); }
+    .kpi-label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.4rem; }
+    .kpi-val { font-family: var(--display); font-size: 2rem; font-weight: 800; line-height: 1.05; color: var(--text); }
+    .kpi-sub { font-size: 0.83rem; color: var(--text-muted); margin-top: 0.35rem; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .pill {
+      padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--text-muted); font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+    }
+    .pill:hover { color: var(--text); border-color: var(--cyan); }
+    .pill[aria-pressed="true"] { background: rgba(61, 220, 164, 0.16); border-color: var(--mint); color: var(--text); }
+
+    .search-sort { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+    .input, .select {
+      min-height: 40px; padding: 0.45rem 0.85rem; border-radius: 10px;
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; font-size: 0.9rem;
+    }
+    .input:focus, .select:focus { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.22rem 0.62rem; border-radius: 999px;
+      font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap;
+    }
+    .b-pass { background: rgba(61, 220, 164, 0.15); color: #6CEBC0; border: 1px solid rgba(61, 220, 164, 0.38); }
+    .b-review { background: rgba(245, 193, 92, 0.14); color: #F9D27E; border: 1px solid rgba(245, 193, 92, 0.38); }
+    .b-fail { background: rgba(255, 143, 192, 0.14); color: #FFA8CE; border: 1px solid rgba(255, 143, 192, 0.38); }
+
+    .score-cell { font-family: var(--display); font-weight: 800; font-size: 1.15rem; color: var(--text); }
+    .bar-track { width: 92px; height: 6px; border-radius: 999px; background: rgba(148, 170, 205, 0.18); overflow: hidden; margin-top: 0.3rem; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--gradient); }
+    .bar-fill.warn { background: var(--gold); }
+    .bar-fill.low { background: #FF8FC0; }
+
+    .row-btn {
+      background: transparent; border: 1px solid var(--border-strong); color: var(--cyan);
+      padding: 0.3rem 0.7rem; border-radius: 8px; font-family: var(--mono); font-size: 0.74rem; cursor: pointer;
+    }
+    .row-btn:hover { border-color: var(--cyan); background: rgba(72, 198, 250, 0.1); }
+    .detail-row { display: none; background: rgba(8, 13, 26, 0.75); }
+    .detail-row.open { display: table-row; }
+    .detail-box { padding: 1.1rem 1.25rem; display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.25rem; }
+    .rubric-bars { display: grid; gap: 0.55rem; }
+    .r-line { display: grid; grid-template-columns: 175px 1fr 44px; align-items: center; gap: 0.65rem; font-size: 0.85rem; color: var(--text-muted); }
+    .r-track { height: 7px; border-radius: 999px; background: rgba(148, 170, 205, 0.16); overflow: hidden; }
+    .r-fill { height: 100%; border-radius: 999px; background: var(--cyan); }
+    .r-num { font-family: var(--mono); font-size: 0.78rem; color: var(--text); text-align: right; }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .detail-box { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 540px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .r-line { grid-template-columns: 135px 1fr 38px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">ZC</span>
+        <span>Zack Covell</span>
+      </a>
+      <nav class="nav-links" aria-label="Walkthrough navigation">
+        <a href="../walkthroughs/multi-model-routing.html">Model Routing</a>
+        <a href="../walkthroughs/mcp-security-guardrails.html">Security &amp; HITL</a>
+        <a href="../walkthroughs/memory-and-evals.html">Memory &amp; Evals</a>
+        <a href="./eval-dashboard.html" aria-current="page">Eval Demo</a>
+        <a class="nav-cta" href="mailto:zack@zackcovell.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <header class="article-hero">
+      <a class="back-link" href="../walkthroughs/memory-and-evals.html">&larr; Back to Memory &amp; Evals Walkthrough</a>
+      <div class="eyebrow">Interactive Offline Dashboard Demo</div>
+      <h1>AI Workflow Readiness &amp; Rubric Evaluator</h1>
+      <p class="lead">
+        A zero-dependency HTML dashboard mirroring how my automated evaluation pipeline verifies constraints, scores candidates against weighted acceptance criteria, and flags fail-closed security gates before human sign-off.
+      </p>
+      <div class="meta-row">
+        <span>Floor Threshold: 80 / 100</span>
+        <span>Zero External CDNs · Works Fully Offline</span>
+      </div>
+    </header>
+
+    <section class="article-body">
+      <div class="demo-banner">
+        <div><strong>Sample Data Notice</strong> All pilot workflows below are illustrative mock scenarios with zero private, employer, or client data.</div>
+      </div>
+
+      <div class="kpi-grid" aria-label="Summary metrics">
+        <div class="kpi-card">
+          <div class="kpi-label">Candidates Evaluated</div>
+          <div class="kpi-val" id="kpi-total">6</div>
+          <div class="kpi-sub">Weighted 100-point rubric</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Passing (&ge; 80)</div>
+          <div class="kpi-val" id="kpi-pass">3</div>
+          <div class="kpi-sub">Ready for pilot scoping</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Average Score</div>
+          <div class="kpi-val" id="kpi-avg">77</div>
+          <div class="kpi-sub">Across visible rows</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Fail-Closed Gates</div>
+          <div class="kpi-val" id="kpi-fail">1</div>
+          <div class="kpi-sub">Blocked on hard security rule</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="filter-group" role="group" aria-label="Filter by status">
+          <button type="button" class="pill" data-filter="all" aria-pressed="true">All (6)</button>
+          <button type="button" class="pill" data-filter="pass" aria-pressed="false">Approved (&ge; 80)</button>
+          <button type="button" class="pill" data-filter="review" aria-pressed="false">Needs Review</button>
+          <button type="button" class="pill" data-filter="fail" aria-pressed="false">Fail-Closed</button>
+        </div>
+        <div class="search-sort">
+          <input id="search" class="input" type="search" placeholder="Search workflow or domain..." aria-label="Search workflows">
+          <select id="sort" class="select" aria-label="Sort workflows">
+            <option value="score-desc">Sort: Score (High to Low)</option>
+            <option value="score-asc">Sort: Score (Low to High)</option>
+            <option value="security-desc">Sort: Security Gate Score</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Workflow Pilot</th>
+              <th>Domain</th>
+              <th>Composite Score</th>
+              <th>Gate Status</th>
+              <th>Human Sign-Off</th>
+              <th>Rubric</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>&copy; 2026 Zack Covell</div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../walkthroughs/memory-and-evals.html">Memory &amp; Evals</a>
+        <a href="https://github.com/SilverLenZ" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:zack@zackcovell.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var DATA = [
+        {
+          id: "p1",
+          name: "Municipal Permitting Triage Copilot",
+          domain: "State & Local Gov",
+          score: 93,
+          status: "pass",
+          statusLabel: "Approved",
+          signoff: "HITL on final denial",
+          notes: "Clear structured forms, strong frontline pain point, read-only document verification with human approval before applicant notices.",
+          criteria: [
+            ["Workflow Fit (30)", 29, 30],
+            ["Security & HITL (25)", 24, 25],
+            ["Integration Scope (20)", 18, 20],
+            ["Live Verification (15)", 13, 15],
+            ["Adoption Readiness (10)", 9, 10]
+          ]
+        },
+        {
+          id: "p2",
+          name: "Advisor Escalation Playbook Assistant",
+          domain: "Regulated FinServ",
+          score: 89,
+          status: "pass",
+          statusLabel: "Approved",
+          signoff: "Read-only draft + QA",
+          notes: "Retrieves verified internal SOPs and drafts escalation checklists for human review. Zero direct account mutations.",
+          criteria: [
+            ["Workflow Fit (30)", 27, 30],
+            ["Security & HITL (25)", 24, 25],
+            ["Integration Scope (20)", 16, 20],
+            ["Live Verification (15)", 13, 15],
+            ["Adoption Readiness (10)", 9, 10]
+          ]
+        },
+        {
+          id: "p3",
+          name: "Public Records Redaction Pre-Screen",
+          domain: "Civic Compliance",
+          score: 84,
+          status: "pass",
+          statusLabel: "Approved",
+          signoff: "Dual human review",
+          notes: "Flags PII spans with confidence scores and bounding boxes for records clerks; never publishes redacted packets automatically.",
+          criteria: [
+            ["Workflow Fit (30)", 26, 30],
+            ["Security & HITL (25)", 22, 25],
+            ["Integration Scope (20)", 15, 20],
+            ["Live Verification (15)", 13, 15],
+            ["Adoption Readiness (10)", 8, 10]
+          ]
+        },
+        {
+          id: "p4",
+          name: "Vendor Invoice Anomaly Audit Loop",
+          domain: "Finance Ops",
+          score: 76,
+          status: "review",
+          statusLabel: "Needs Review",
+          signoff: "Scoped to alerts only",
+          notes: "High value, but ERP export schema varies across regional offices. Needs standardized acceptance checks before pilot kickoff.",
+          criteria: [
+            ["Workflow Fit (30)", 24, 30],
+            ["Security & HITL (25)", 21, 25],
+            ["Integration Scope (20)", 12, 20],
+            ["Live Verification (15)", 12, 15],
+            ["Adoption Readiness (10)", 7, 10]
+          ]
+        },
+        {
+          id: "p5",
+          name: "Field Inspection Voice-to-Ticket Logger",
+          domain: "Public Works",
+          score: 72,
+          status: "review",
+          statusLabel: "Needs Review",
+          signoff: "Inspector confirms",
+          notes: "Strong mobile usability upside, but offline cell-dead-zone sync and audio transcription edge cases need a 2-week field eval first.",
+          criteria: [
+            ["Workflow Fit (30)", 23, 30],
+            ["Security & HITL (25)", 19, 25],
+            ["Integration Scope (20)", 13, 20],
+            ["Live Verification (15)", 10, 15],
+            ["Adoption Readiness (10)", 7, 10]
+          ]
+        },
+        {
+          id: "p6",
+          name: "Autonomous Outbound Vendor Payment Bot",
+          domain: "Treasury / AP",
+          score: 48,
+          status: "fail",
+          statusLabel: "Fail-Closed",
+          signoff: "Blocked by policy",
+          notes: "Hard stop: unguarded irreversible financial mutations without deterministic verification or human approval gate.",
+          criteria: [
+            ["Workflow Fit (30)", 16, 30],
+            ["Security & HITL (25)", 5, 25],
+            ["Integration Scope (20)", 11, 20],
+            ["Live Verification (15)", 9, 15],
+            ["Adoption Readiness (10)", 7, 10]
+          ]
+        }
+      ];
+
+      var state = { filter: "all", q: "", sort: "score-desc", openId: "p1" };
+      var tbody = document.getElementById("tbody");
+
+      function render() {
+        var rows = DATA.filter(function (d) {
+          if (state.filter !== "all" && d.status !== state.filter) return false;
+          if (state.q) {
+            var hay = (d.name + " " + d.domain + " " + d.notes).toLowerCase();
+            if (hay.indexOf(state.q) === -1) return false;
+          }
+          return true;
+        });
+
+        rows.sort(function (a, b) {
+          if (state.sort === "score-asc") return a.score - b.score;
+          if (state.sort === "security-desc") return b.criteria[1][1] - a.criteria[1][1];
+          return b.score - a.score;
+        });
+
+        document.getElementById("kpi-total").textContent = rows.length;
+        document.getElementById("kpi-pass").textContent = rows.filter(function (r) { return r.status === "pass"; }).length;
+        document.getElementById("kpi-fail").textContent = rows.filter(function (r) { return r.status === "fail"; }).length;
+        var avg = rows.length ? Math.round(rows.reduce(function (s, r) { return s + r.score; }, 0) / rows.length) : 0;
+        document.getElementById("kpi-avg").textContent = avg;
+
+        tbody.innerHTML = rows.map(function (d) {
+          var badgeClass = d.status === "pass" ? "b-pass" : (d.status === "review" ? "b-review" : "b-fail");
+          var fillClass = d.score >= 80 ? "" : (d.score >= 70 ? "warn" : "low");
+          var isOpen = state.openId === d.id;
+          var bars = d.criteria.map(function (c) {
+            var pct = Math.round((c[1] / c[2]) * 100);
+            return '<div class="r-line"><span>' + c[0] + '</span><div class="r-track"><div class="r-fill" style="width:' + pct + '%"></div></div><span class="r-num">' + c[1] + '/' + c[2] + '</span></div>';
+          }).join("");
+
+          return (
+            '<tr>' +
+              '<td><strong>' + d.name + '</strong></td>' +
+              '<td>' + d.domain + '</td>' +
+              '<td><div class="score-cell">' + d.score + '<span style="font-size:0.78rem;color:var(--text-muted);font-weight:500"> / 100</span></div><div class="bar-track"><div class="bar-fill ' + fillClass + '" style="width:' + d.score + '%"></div></div></td>' +
+              '<td><span class="badge ' + badgeClass + '">' + d.statusLabel + '</span></td>' +
+              '<td>' + d.signoff + '</td>' +
+              '<td><button type="button" class="row-btn" data-toggle="' + d.id + '" aria-expanded="' + isOpen + '">' + (isOpen ? "Hide" : "Inspect") + '</button></td>' +
+            '</tr>' +
+            '<tr class="detail-row' + (isOpen ? " open" : "") + '">' +
+              '<td colspan="6"><div class="detail-box">' +
+                '<div class="rubric-bars">' + bars + '</div>' +
+                '<div><div class="callout-title" style="margin-bottom:0.4rem">Evaluator Notes</div><p style="margin:0;color:#CBD5E1;font-size:0.92rem">' + d.notes + '</p></div>' +
+              '</div></td>' +
+            '</tr>'
+          );
+        }).join("");
+      }
+
+      document.querySelectorAll("[data-filter]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.filter = btn.getAttribute("data-filter");
+          document.querySelectorAll("[data-filter]").forEach(function (b) {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          render();
+        });
+      });
+
+      document.getElementById("search").addEventListener("input", function (e) {
+        state.q = e.target.value.trim().toLowerCase();
+        render();
+      });
+
+      document.getElementById("sort").addEventListener("change", function (e) {
+        state.sort = e.target.value;
+        render();
+      });
+
+      tbody.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-toggle]");
+        if (!btn) return;
+        var id = btn.getAttribute("data-toggle");
+        state.openId = state.openId === id ? null : id;
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
